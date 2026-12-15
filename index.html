@@ -169,7 +169,9 @@ select{width:100%;border:1px solid var(--line-2);border-radius:12px;padding:13px
 .v-stats dd{line-height:1.45}
 .v-stats dt{font-size:12.5px;font-weight:600;color:#9C90C4;margin-bottom:4px}
 .v-stats dd{margin:0;font-size:16px;font-weight:720;color:#F4F0FF;letter-spacing:-.015em}
-.v-stats dd small{font-size:12px;font-weight:560;color:#B7ADD6}
+.v-stats dd small{display:block;font-size:12px;font-weight:560;color:#B7ADD6;margin-top:2px}
+.v-note{margin:12px 0 0;padding-top:10px;border-top:1px solid rgba(216,200,255,.14);font-size:12.6px;line-height:1.55;color:#9C90C4}
+.past-note{margin-top:8px;font-size:13px;line-height:1.55;color:#8A5A18;background:#FFF7E8;border:1px solid #F0DCB4;border-radius:10px;padding:9px 11px}
 
 .cards{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
 .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 18px;box-shadow:0 1px 0 #fff inset,0 2px 6px rgba(20,18,31,.04)}
@@ -184,6 +186,7 @@ select{width:100%;border:1px solid var(--line-2);border-radius:12px;padding:13px
 .card .rows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line-2)}
 .card .rows dt{font-size:12px;font-weight:600;color:#8B84A8;margin-bottom:3px;line-height:1.4}
 .card .rows dd{margin:0;font-size:13.5px;font-weight:670;color:var(--ink-2);letter-spacing:-.01em}
+.card .rows dd .sub{display:block;font-size:11.8px;font-weight:560;color:#8B84A8;margin-top:1px}
 .card .rows dd.pos{color:#2C6B4F}
 .card .rows dd.neg{color:#A83A28}
 
@@ -200,6 +203,7 @@ select{width:100%;border:1px solid var(--line-2);border-radius:12px;padding:13px
 .chart-scroll{background:#fff;border:1px solid var(--line);border-radius:20px;padding:14px 10px 6px;box-shadow:var(--shadow);overflow-x:auto}
 #chart{display:block;width:100%;min-width:520px;height:auto}
 .chart-note{margin-top:10px;font-size:13px;color:var(--muted);line-height:1.6}
+.chart-hint{display:none;margin:8px 2px 0;font-size:12.5px;font-weight:600;color:#7A6BC4}
 
 /* ── 사이드 그리드 ──────────────────────── */
 .side-grid{max-width:1160px;margin:22px auto 0;padding:0 24px;display:grid;grid-template-columns:1fr 1fr;gap:22px}
@@ -313,7 +317,8 @@ footer{margin-top:48px;background:linear-gradient(158deg,#141130,#0A0819);color:
   .two{grid-template-columns:1fr}
   .foot-in{padding:34px 16px 24px}
   .chart-scroll{padding:10px 6px 4px}
-  #chart{min-width:460px}
+  #chart{min-width:440px}
+  .chart-hint{display:block}
 }
 @media (max-width:400px){
   .card .amt{font-size:24px}
@@ -334,7 +339,8 @@ footer{margin-top:48px;background:linear-gradient(158deg,#141130,#0A0819);color:
 @media print{
   body{background:#fff;font-size:9.4pt;line-height:1.45;color:#111}
   .top,.nav,.hero-art,.hero-cta,.chips,.panel,.legend,.how,.rates,.faq,.pf-family,.sources,
-  .hero-in::before,.hero-in::after,.chart-note,.mini-lede,.mini-foot{display:none!important}
+  .hero-in::before,.hero-in::after,.chart-note,.chart-hint,.past-note,.mini-lede,.mini-foot{display:none!important}
+  .v-note{font-size:6.8pt;margin-top:1.4mm;padding-top:1.2mm;color:#555}
   .hero{padding:0}
   .hero-in{background:#fff!important;border:0;box-shadow:none;padding:0;display:block;border-radius:0;margin:0}
   .hero h1{color:#000;font-size:14pt;line-height:1.24;letter-spacing:-.02em}
@@ -356,7 +362,7 @@ footer{margin-top:48px;background:linear-gradient(158deg,#141130,#0A0819);color:
   .v-stats{margin-top:2mm;padding-top:2mm;border-top:1px solid #bbb;gap:2mm;grid-template-columns:repeat(3,minmax(0,1fr))!important}
   .v-stats dt{color:#444;font-size:8pt;margin:0}
   .v-stats dd{color:#000;font-size:9pt}
-  .cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2mm;margin-top:2mm}
+  .cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.8mm;margin-top:1.8mm}
   .card{box-shadow:none;border:1px solid #bbb;page-break-inside:avoid;padding:2.4mm;border-radius:2mm}
   .card .name{font-size:9pt}.card .age{font-size:7.6pt}
   .card .badge{display:none}
@@ -370,8 +376,8 @@ footer{margin-top:48px;background:linear-gradient(158deg,#141130,#0A0819);color:
   .chart-scroll{background:#fff;border:1px solid #ccc;border-radius:1.5mm;padding:1.5mm 1.5mm .5mm;box-shadow:none;overflow:visible}
   .chart-head{margin-bottom:1mm}
   .chart-head h3{font-size:9pt}
-  #chart{min-width:0;width:100%;height:38mm}
-  .side-grid{display:grid;grid-template-columns:1fr 1fr;gap:2mm;padding:0;margin:2mm 0 0}
+  #chart{min-width:0;width:100%;height:28mm}
+  .side-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.8mm;padding:0;margin:1.8mm 0 0}
   .mini{box-shadow:none;border:1px solid #bbb;page-break-inside:avoid;padding:2.4mm;border-radius:2mm;margin:0}
   .mini h3{font-size:9pt;margin-bottom:1mm}
   .ins-list{margin:1.4mm 0 0;gap:1mm}
@@ -384,14 +390,14 @@ footer{margin-top:48px;background:linear-gradient(158deg,#141130,#0A0819);color:
   .tbl-note{display:none}
   .caution{padding:0;margin:2mm 0 0}
   .caution h3{display:block!important;font-size:8.4pt;margin:0 0 1mm;color:#222}
-  .caution ul{background:#fff;border:1px solid #bbb;grid-template-columns:1fr 1fr;padding:2mm;gap:.8mm 4mm;border-radius:2mm}
+  .caution ul{background:#fff;border:1px solid #bbb;grid-template-columns:1fr 1fr;padding:1.6mm;gap:.6mm 4mm;border-radius:2mm}
   .caution li{font-size:7.1pt;line-height:1.38}
   .disclaimer{padding:0;margin:2mm 0 0}
   .disclaimer p{background:#fff;border:1px solid #bbb;font-size:6.8pt;line-height:1.4;padding:1.6mm;border-radius:2mm}
   footer{background:#fff;color:#333;margin-top:2mm}
   .foot-in{padding:0}
-  .foot-legal{color:#333;font-size:7.2pt;max-width:none}
-  .foot-base{border-top:1px solid #bbb;color:#333;font-size:7pt;padding-top:1.5mm;margin-top:2mm}
+  .foot-legal{display:none!important}
+  .foot-base{border-top:1px solid #bbb;color:#333;font-size:6.6pt;padding-top:1mm;margin-top:1.4mm}
   .brand.light{display:none}
   a{color:#000;text-decoration:none}
 }
@@ -530,6 +536,7 @@ footer{margin-top:48px;background:linear-gradient(158deg,#141130,#0A0819);color:
           <label for="byear">출생연도</label>
           <select id="byear"></select>
           <p class="help" id="age-help">정상 수령 65세 · 조기 수령 60세</p>
+          <p class="past-note" id="past-note" hidden></p>
         </div>
 
         <div class="two">
@@ -549,7 +556,7 @@ footer{margin-top:48px;background:linear-gradient(158deg,#141130,#0A0819);color:
             <input id="age" type="range" min="70" max="100" step="1" value="85">
             <output id="age-out" for="age">85세</output>
           </div>
-          <p class="help">사망 시점은 알 수 없습니다. 기대여명(2026년 65세 남성 약 20년·여성 약 24년)을 참고해 80~90세 사이로 두고 보는 경우가 많습니다.</p>
+          <p class="help">사망 시점은 알 수 없습니다. 통계청 생명표의 기대여명을 참고해 80~90세 사이로 두고 보는 경우가 많습니다.</p>
         </div>
 
         <div class="panel-foot">
@@ -564,6 +571,7 @@ footer{margin-top:48px;background:linear-gradient(158deg,#141130,#0A0819);color:
           <p class="v-main" id="v-main">—</p>
           <p class="v-sub" id="v-sub">—</p>
           <div class="v-stats" id="v-stats"></div>
+          <p class="v-note" id="v-note"></p>
         </div>
 
         <ul class="cards" id="cards"></ul>
@@ -587,6 +595,7 @@ footer{margin-top:48px;background:linear-gradient(158deg,#141130,#0A0819);color:
           <g id="chart-marks"></g>
         </svg>
       </div>
+      <p class="chart-hint">그래프는 좌우로 밀어서 끝까지 볼 수 있습니다.</p>
       <p class="chart-note" id="chart-note">—</p>
     </div>
 
@@ -605,18 +614,20 @@ footer{margin-top:48px;background:linear-gradient(158deg,#141130,#0A0819);color:
 
       <div class="mini">
         <h3>건강보험 피부양자, 유지될까</h3>
-        <p class="mini-lede">직장가입자 가족으로 얹혀 지내던 분은 <b>모든 소득 합계 연 2,000만원</b>을 넘으면 피부양자에서 빠지고 지역가입자 보험료가 새로 붙습니다. 연금만으로 판정해 봤습니다.</p>
+        <p class="mini-lede">직장가입자 가족으로 얹혀 지내던 분은 <b>모든 소득 합계 연 2,000만원</b>을 넘으면 피부양자에서 빠지고 지역가입자 보험료가 새로 붙습니다. 아래 판정은 <b>연금 소득만</b> 본 것입니다 — 재산·사업소득이 있으면 결과가 달라집니다.</p>
         <ul class="ins-list" id="ins-list"></ul>
-        <p class="mini-foot">재산세 과표 5.4억 초과 시 기준이 더 엄격해집니다(연 1,000만원). 부부 중 한 명만 넘어도 두 사람 모두 자격을 잃습니다.</p>
+        <p class="mini-foot"><b>재산 요건</b> — 재산세 과표 5.4억원 이하면 소득 기준 2,000만원, 5.4억 초과~9억원 이하면 <b>1,000만원</b>, 9억원을 넘으면 소득과 관계없이 피부양자가 될 수 없습니다. 기혼자는 부부 모두 소득요건을 충족해야 합니다.</p>
       </div>
     </div>
 
     <div class="caution">
       <h3>계산에 넣지 않은 것</h3>
       <ul>
-        <li><b>일하는 소득</b> — 연금을 받으면서 월평균소득금액이 <b>519만원</b>(2026년 A값 3,193,511원 + 200만원)을 넘으면 최대 50%까지 깎입니다. 조기 수령 중이면 그 기간 지급이 멈춥니다.</li>
+        <li><b>일하는 소득(정상 수령 후 5년)</b> — 월평균소득금액이 <b>519만원</b>(2026년 A값 3,193,511원 + 200만원) 이상이면 최대 50%까지 깎입니다.</li>
+        <li><b>일하는 소득(조기 수령 중)</b> — 월평균소득금액이 <b>A값 319만 3,511원</b>을 넘으면 그 기간 지급이 정지됩니다. 위 519만원과 다른 기준입니다.</li>
         <li><b>세금</b> — 표시 금액은 세전입니다. 연금소득세와 건강보험료는 별도로 떼어 갑니다.</li>
-        <li><b>부양가족연금</b> — 배우자 월 25,550원, 자녀·부모 월 17,030원(2026). 감액·가산 대상이 아니라 어느 쪽을 골라도 차이가 거의 없습니다.</li>
+        <li><b>부양가족연금</b> — 배우자 연 306,630원(월 25,550원), 자녀·부모 연 204,360원(월 17,030원)입니다(2026). 감액·가산 대상이 아니라 어느 쪽을 골라도 차이가 거의 없습니다.</li>
+        <li><b>연기 ≠ 청구 지연</b> — 연기는 공단에 <b>지급연기 신청</b>을 하는 제도입니다. 단순히 청구를 늦추는 것과 다르고, 물가상승률·재평가율·세금은 반영하지 않았습니다.</li>
         <li><b>기초연금</b> — 국민연금을 늘리면 기초연금이 줄 수 있습니다(소득인정액 반영).</li>
       </ul>
     </div>
@@ -637,7 +648,7 @@ footer{margin-top:48px;background:linear-gradient(158deg,#141130,#0A0819);color:
       <article>
         <span class="num">02</span>
         <h3>늦추면 1년에 7.2%씩 붙습니다</h3>
-        <p>최대 5년(70세)까지 미룰 수 있고, 5년이면 136%가 됩니다. 50~90%만 골라 미루는 부분연기도 가능합니다. 대신 그 기간에는 한 푼도 받지 못합니다.</p>
+        <p>최대 5년(70세)까지 미룰 수 있고, 5년이면 136%가 됩니다. 50~90%만 골라 미루는 부분연기도 가능합니다. <b>전부 미루면</b> 그 기간에는 한 푼도 받지 못하고, <b>일부만 미루면</b> 미루지 않은 몫은 지금 받습니다.</p>
         <p class="src">국민연금법 제62조 · 월 0.6%, 최대 36% 가산</p>
       </article>
       <article>
@@ -712,29 +723,29 @@ footer{margin-top:48px;background:linear-gradient(158deg,#141130,#0A0819);color:
         <thead><tr><th scope="col">무엇</th><th scope="col">근거</th><th scope="col">확인일</th></tr></thead>
         <tbody>
           <tr>
-            <td>지급개시연령·조기 지급률·연기 가산률·부분연기·부양가족연금</td>
-            <td><a href="https://nps.or.kr/pnsinfo/ntpsklg/getOHAF0056M0.do" target="_blank" rel="noopener">국민연금공단 「노령연금」 안내</a></td>
+            <td>지급개시연령(출생연도별), 조기 지급률 70·76·82·88·94%, 부양가족연금</td>
+            <td><a href="https://nps.or.kr/pnsinfo/ntpsklg/getOHAF0056M0.do" target="_blank" rel="noopener">국민연금공단 「노령연금」 안내</a> · <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B5%AD%EB%AF%BC%EC%97%B0%EA%B8%88%EB%B2%95%EC%A0%9C61%EC%A1%B0" target="_blank" rel="noopener">법 제61조</a>, <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B5%AD%EB%AF%BC%EC%97%B0%EA%B8%88%EB%B2%95%EC%A0%9C63%EC%A1%B0" target="_blank" rel="noopener">법 제63조</a></td>
             <td>2026-12-15</td>
           </tr>
           <tr>
-            <td>조기노령연금 지급률(70~94%)·부양가족연금 제외 규정</td>
-            <td><a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B5%AD%EB%AF%BC%EC%97%B0%EA%B8%88%EB%B2%95%EC%A0%9C61%EC%A1%B0" target="_blank" rel="noopener">국민연금법 제61조·제63조</a></td>
+            <td>연기 가산(월 0.6%, 최대 36%), 부분연기 50~90%</td>
+            <td><a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B5%AD%EB%AF%BC%EC%97%B0%EA%B8%88%EB%B2%95%EC%A0%9C62%EC%A1%B0" target="_blank" rel="noopener">국민연금법 제62조</a> · <a href="https://nps.or.kr/pnsinfo/ntpsklg/getOHAF0056M0.do" target="_blank" rel="noopener">공단 연기제도 안내</a></td>
             <td>2026-12-15</td>
           </tr>
           <tr>
-            <td>연기 가산(월 0.6%), 부분연기 50~90%</td>
-            <td><a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B5%AD%EB%AF%BC%EC%97%B0%EA%B8%88%EB%B2%95%EC%A0%9C62%EC%A1%B0" target="_blank" rel="noopener">국민연금법 제62조</a></td>
+            <td>소득활동 감액(정상 수령 후 5년, A값+200만원=519만원) · 조기 수령 중 지급정지(A값 초과)</td>
+            <td><a href="https://nps.or.kr/pnsinfo/ntpsklg/getOHAF0056M0.do" target="_blank" rel="noopener">공단 「소득활동에 따른 노령연금액」</a> · <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B5%AD%EB%AF%BC%EC%97%B0%EA%B8%88%EB%B2%95" target="_blank" rel="noopener">법 제63조의2·제66조</a></td>
             <td>2026-12-15</td>
           </tr>
           <tr>
-            <td>소득활동 감액 기준(A값+200만원, 2026년 519만원)·A값 3,193,511원</td>
-            <td><a href="https://nps.or.kr/pnsinfo/ntpsklg/getOHAF0056M0.do" target="_blank" rel="noopener">국민연금공단 「소득활동에 따른 노령연금액」</a></td>
-            <td>2026-12-15</td>
-          </tr>
-          <tr>
-            <td>건강보험 피부양자 소득·재산 요건(연 2,000만원·과표 5.4억/9억)</td>
+            <td>건강보험 피부양자 소득·재산 요건(연 2,000만원 / 과표 5.4억·9억)</td>
             <td><a href="https://www.nhis.or.kr/nhis/policy/wbhada07400m01.do" target="_blank" rel="noopener">국민건강보험공단 「피부양자 자격 인정기준」</a> · <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B5%AD%EB%AF%BC%EA%B1%B4%EA%B0%95%EB%B3%B4%ED%97%98%EB%B2%95%20%EC%8B%9C%ED%96%89%EA%B7%9C%EC%B9%99" target="_blank" rel="noopener">시행규칙 별표 1의2</a></td>
             <td>2026-12-15</td>
+          </tr>
+          <tr>
+            <td>기대여명(비교 기준 나이 선택 참고)</td>
+            <td><a href="https://kostat.go.kr/" target="_blank" rel="noopener">통계청 생명표</a> — 사망 시점은 알 수 없어 기준 나이를 직접 고르게 했습니다</td>
+            <td>참고</td>
           </tr>
         </tbody>
       </table>
@@ -990,60 +1001,93 @@ footer{margin-top:48px;background:linear-gradient(158deg,#141130,#0A0819);color:
   });
 
   /* ── 렌더 ───────────────────────────────── */
+  function beDir(key, months, T) {
+    // 조기: 손익분기까지는 조기가, 이후에는 정상이 유리 / 연기: 손익분기부터 연기가 유리
+    if (key === 'early') return { label: beLabel(months), dir: '까지 유리' };
+    if (key === 'late') return { label: beLabel(months), dir: '부터 유리' };
+    return { label: '기준', dir: '' };
+  }
+
   function render() {
     var m0 = state.monthly;
     var valid = m0 >= 100000 && m0 <= 5000000;
     $('monthly-warn').hidden = valid;
     var A = normalAge(state.byear);
     var k = state.early, j = state.late, T = state.until;
+    var nowAge = 2026 - state.byear;
+
+    // 이미 지나간 시점 안내
+    var past = [];
+    if (nowAge >= A) past.push('정상 수령 나이(' + A + '세)');
+    else if (nowAge > A - k) past.push('앞당기기 시작(' + (A - k) + '세)');
+    $('past-note').hidden = past.length === 0;
+    if (past.length) $('past-note').textContent = '이미 ' + past.join(' · ') + '가 지났습니다. 아래 금액은 “그 나이에 시작했다면”의 가상 비교이며, 지난 기간을 소급해 받을 수는 없습니다.';
 
     var mEarly = m0 * EARLY_RATE[k];
     var mLate = m0 * lateFactor(j);
     var earlyStart = A - k, lateStart = A + j;
 
+    if (!valid) {
+      $('v-label').textContent = '금액을 확인해 주세요';
+      $('v-main').textContent = '예상 월 연금액을 10만~500만원 사이로 넣어 주세요';
+      $('v-sub').textContent = '금액을 고치면 바로 다시 계산됩니다.';
+      $('v-stats').innerHTML = '';
+      var dash = ['앞당기기', '정상 수령', '늦추기'].map(function (n) {
+        return '<li class="card"><div class="head"><span class="name">' + n + '</span></div>' +
+          '<p class="amt">—</p><dl class="rows"><div><dt>누적</dt><dd>—</dd></div>' +
+          '<div><dt>정상 대비</dt><dd>—</dd></div><div><dt>손익분기</dt><dd>—</dd></div></dl></li>';
+      });
+      $('cards').innerHTML = dash.join('');
+      $('partial-body').innerHTML = '<tr><td colspan="3">금액을 넣으면 표시됩니다</td></tr>';
+      $('ins-list').innerHTML = '<li><span>연금 소득 기준으로 판정합니다</span><span class="pill">—</span></li>';
+      $('chart-grid').innerHTML = '';
+      $('chart-lines').innerHTML = '';
+      $('chart-marks').innerHTML = '';
+      $('chart-note').textContent = '금액을 넣으면 나이별 누적 수령액이 그려집니다.';
+      return;
+    }
+
     var cEarly = cumulative(earlyStart, mEarly, T);
     var cNorm = cumulative(A, m0, T);
     var cLate = cumulative(lateStart, mLate, T);
 
-    /* 손익분기 */
     var beEarlyNorm = (m0 * A - mEarly * earlyStart) / (m0 - mEarly);
     var beNormLate = (mLate * lateStart - m0 * A) / (mLate - m0);
 
-    /* 승자 */
     var opts = [
       { key: 'early', name: '앞당기기', age: earlyStart, monthly: mEarly, cum: cEarly, months: beEarlyNorm },
       { key: 'normal', name: '정상 수령', age: A, monthly: m0, cum: cNorm, months: null },
       { key: 'late', name: '늦추기', age: lateStart, monthly: mLate, cum: cLate, months: beNormLate }
     ];
-    var win = opts.slice().sort(function (a, b) { return b.cum - a.cum; })[0];
+    var sorted = opts.slice().sort(function (a, b) { return b.cum - a.cum; });
+    var win = sorted[0], second = sorted[1];
     var winName = win.key === 'early' ? '앞당기기(' + earlyStart + '세)' : win.key === 'late' ? '늦추기(' + lateStart + '세)' : '정상 수령(' + A + '세)';
 
     /* 판정 밴드 */
     $('v-label').textContent = T + '세까지 받는다면';
-    var best = win.cum;
-    var second = opts.slice().sort(function (a, b) { return b.cum - a.cum; })[1];
-    if (!valid) {
-      $('v-main').textContent = '예상 월 연금액을 10만~500만원 사이로 넣어 주세요';
-      $('v-sub').textContent = '금액을 고치면 바로 다시 계산됩니다.';
-    } else if (T <= lateStart) {
-      $('v-main').innerHTML = '<span class="em">' + winName + '</span>가 ' + krw(best - second.cum) + ' 더 많습니다';
+    if (T <= lateStart) {
+      $('v-main').innerHTML = '<span class="em">' + winName + '</span>가 ' + krw(win.cum - second.cum) + ' 더 많습니다';
       $('v-sub').textContent = '늦추기(' + lateStart + '세부터)는 ' + T + '세까지 아직 한 푼도 받지 못해 누적이 0원입니다. 늦추기가 정상 수령을 앞지르는 나이는 ' + beLabel(beNormLate) + '입니다.';
     } else {
-      $('v-main').innerHTML = '<span class="em">' + winName + '</span>가 ' + krw(best - second.cum) + ' 더 많습니다';
-      $('v-sub').textContent = '두 번째 선택(' + (second.key === 'early' ? '앞당기기' : second.key === 'late' ? '늦추기' : '정상') + ')보다 ' + krw(best - second.cum) + ' 많고, 가장 적은 쪽보다 ' + krw(best - Math.min(cEarly, cNorm, cLate)) + ' 많습니다.';
+      $('v-main').innerHTML = '<span class="em">' + winName + '</span>가 ' + krw(win.cum - second.cum) + ' 더 많습니다';
+      $('v-sub').textContent = '두 번째 선택(' + (second.key === 'early' ? '앞당기기' : second.key === 'late' ? '늦추기' : '정상') + ')보다 ' + krw(win.cum - second.cum) + ' 많고, 가장 적은 쪽보다 ' + krw(win.cum - Math.min(cEarly, cNorm, cLate)) + ' 많습니다.';
     }
 
+    var beWin = win.key === 'normal' ? null : beDir(win.key, win.months, T);
     var stat = '';
     stat += '<div><dt>정상 대비</dt><dd>' + (win.key === 'normal' ? '기준' : krwSigned(win.cum - cNorm)) + '</dd></div>';
     stat += '<div><dt>월 수령액</dt><dd>' + wonFull(win.monthly) + '</dd></div>';
-    stat += '<div><dt>손익분기</dt><dd>' + (win.key === 'normal' ? '—' : beLabel(win.months)) + ' <small>' + (win.key === 'normal' ? '' : '부터 정상보다 앞섬') + '</small></dd></div>';
+    stat += '<div><dt>손익분기</dt><dd>' + (beWin ? beWin.label + ' <small>' + beWin.dir + '</small>' : '정상 우세') + '</dd></div>';
     $('v-stats').innerHTML = stat;
+    $('v-note').textContent = '교차점 — 조기 ' + beLabel(beEarlyNorm) + ' · 연기 ' + beLabel(beNormLate) +
+      ' · 공단 공식 서비스가 아니며 표시 금액은 세전 예상치입니다.';
 
     /* 카드 */
     var rows = opts.map(function (o) {
       var diff = o.cum - cNorm;
       var isWin = o.key === win.key;
-      var beText = o.key === 'normal' ? '기준' : beLabel(o.months);
+      var d = beDir(o.key, o.months, T);
+      var beText = o.key === 'normal' ? '기준' : d.label + ' <span class="sub">' + d.dir + '</span>';
       var html = '<li class="card' + (isWin ? ' win' : '') + '">';
       html += '<div class="head"><span class="name">' + o.name + '</span><span class="age">' + o.age + '세부터</span>';
       if (isWin) html += '<span class="badge">' + T + '세까지 가장 많음</span>';
@@ -1062,25 +1106,23 @@ footer{margin-top:48px;background:linear-gradient(158deg,#141130,#0A0819);color:
     var pb = '';
     [0.5, 0.6, 0.7, 0.8, 0.9].forEach(function (r) {
       var p = partial(m0, r, j, T, A);
-      pb += '<tr><td>' + Math.round(r * 100) + '%</td><td>' + krw(p.nowM) + '</td><td>' + krw(p.laterM) + '</td></tr>';
+      pb += '<tr><td>' + Math.round(r * 100) + '%</td><td>' + wonFull(p.nowM) + '</td><td>' + wonFull(p.laterM) + '</td></tr>';
     });
     $('partial-body').innerHTML = pb;
     $('partial-years').textContent = String(j);
 
-    /* 건강보험 */
+    /* 건강보험 (연금 소득만 본 판정) */
     var insRows = opts.map(function (o) {
       var annual = o.monthly * 12;
       var over = annual > INSURANCE_LIMIT;
-      return '<li><span>' + o.name + ' · 연 ' + krw(annual) + '</span><span class="pill ' + (over ? 'risk' : 'ok') + '">' + (over ? '2,000만원 초과 · 탈락 위험' : '요건 충족 가능') + '</span></li>';
+      return '<li><span>' + o.name + ' · 연 ' + wonFull(annual) + '</span><span class="pill ' + (over ? 'risk' : 'ok') + '">' + (over ? '2,000만원 초과' : '2,000만원 이하') + '</span></li>';
     });
     $('ins-list').innerHTML = insRows.join('');
 
     drawChart(earlyStart, mEarly, A, m0, lateStart, mLate, T);
 
     $('chart-note').textContent = '점선은 지금 고른 비교 기준 나이(' + T + '세)입니다. ' +
-      (T > beNormLate ? '늦추기는 ' + beLabel(beNormLate) + '부터 정상 수령 누적을 앞지릅니다.' :
-        '늦추기가 정상 수령 누적을 앞지르는 나이는 ' + beLabel(beNormLate) + '입니다.') +
-      ' 앞당기기는 ' + beLabel(beEarlyNorm) + ' 전까지 정상보다 많습니다.';
+      '앞당기기는 ' + beLabel(beEarlyNorm) + '까지, 늦추기는 ' + beLabel(beNormLate) + '부터 정상 수령 누적을 앞지릅니다.';
   }
 
   /* ── 차트 ───────────────────────────────── */
