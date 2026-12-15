@@ -1021,7 +1021,7 @@ footer{margin-top:48px;background:linear-gradient(158deg,#141130,#0A0819);color:
     if (nowAge >= A) past.push('정상 수령 나이(' + A + '세)');
     else if (nowAge > A - k) past.push('앞당기기 시작(' + (A - k) + '세)');
     $('past-note').hidden = past.length === 0;
-    if (past.length) $('past-note').textContent = '이미 ' + past.join(' · ') + '가 지났습니다. 아래 금액은 “그 나이에 시작했다면”의 가상 비교이며, 지난 기간을 소급해 받을 수는 없습니다.';
+    if (past.length) $('past-note').textContent = '이미 ' + past.join(' · ') + '가 지났습니다. 아래 금액은 “그 나이에 시작했다면”의 가상 비교입니다. 아직 청구하지 않았다면 실제 금액은 청구 시점에 다시 계산되고(늦게 청구하면 조기 감액이 1개월 0.5%포인트씩 줄어듭니다), 정상 수령분은 소멸시효(5년) 범위에서 소급 지급될 수 있습니다 — 공단 확인이 필요합니다.';
 
     var mEarly = m0 * EARLY_RATE[k];
     var mLate = m0 * lateFactor(j);
