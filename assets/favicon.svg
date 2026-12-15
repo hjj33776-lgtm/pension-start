@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="연금 출발선">
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2=".85" y2="1">
+      <stop offset="0" stop-color="#9B7BFF"/>
+      <stop offset=".5" stop-color="#7A57F0"/>
+      <stop offset="1" stop-color="#4E33C4"/>
+    </linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".34"/>
+      <stop offset=".55" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="lanes" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#EFE8FF"/>
+    </linearGradient>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="2.2"/>
+    </filter>
+  </defs>
+
+  <rect width="64" height="64" rx="17" fill="url(#tile)"/>
+  <rect width="64" height="64" rx="17" fill="url(#sheen)"/>
+  <rect x=".9" y=".9" width="62.2" height="62.2" rx="16.3" fill="none" stroke="#FFFFFF" stroke-opacity=".34" stroke-width="1.1"/>
+
+  <!-- 레인 3개: 길이가 다른 세 출발 -->
+  <g stroke="url(#lanes)" stroke-linecap="round" fill="none">
+    <path d="M18 21.6h28" stroke-width="3" stroke-opacity=".95"/>
+    <path d="M18 32h23" stroke-width="3" stroke-opacity=".82"/>
+    <path d="M18 42.4h17.5" stroke-width="3" stroke-opacity=".68"/>
+  </g>
+
+  <!-- 도착점 -->
+  <g fill="#FFFFFF">
+    <circle cx="47.5" cy="21.6" r="2.1"/>
+    <circle cx="42.5" cy="32" r="2.1"/>
+    <circle cx="37" cy="42.4" r="2.1"/>
+  </g>
+
+  <!-- 출발선 -->
+  <rect x="15" y="15.6" width="3" height="32.8" rx="1.5" fill="#FFFFFF"/>
+  <rect x="15" y="15.6" width="3" height="32.8" rx="1.5" fill="#FFFFFF" filter="url(#glow)" opacity=".85"/>
+  <circle cx="16.5" cy="13.4" r="2.1" fill="#FFFFFF"/>
+  <circle cx="16.5" cy="13.4" r="3.4" fill="#FFFFFF" filter="url(#glow)" opacity=".55"/>
+</svg>

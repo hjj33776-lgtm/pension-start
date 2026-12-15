@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>연금 출발선 — 60세·65세·70세, 국민연금 수령 시기별 월액·손익분기 비교 (2026)</title>
+<meta name="description" content="국민연금을 5년 앞당기면 30% 줄고, 5년 늦추면 36% 늘어납니다. 예상 연금액과 출생연도만 넣으면 조기·정상·연기 세 갈래의 월 수령액, 손익분기 나이, 부분연기, 건강보험 피부양자 탈락 위험까지 한 화면에서 비교합니다.">
+<link rel="canonical" href="https://hjj33776-lgtm.github.io/pension-start/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="연금 출발선 — 국민연금, 언제부터 받을까">
+<meta property="og:description" content="조기 70~94% / 정상 100% / 연기 107.2~136%. 월 수령액·손익분기 나이·부분연기·건강보험 피부양자 위험을 한 화면에서.">
+<meta property="og:url" content="https://hjj33776-lgtm.github.io/pension-start/">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* 연금 출발선 — PICKTELLER LAB
+   토큰·타이포는 DESIGN_SYSTEM_2026 + 대표님 피드백(자글자글 금지) 반영:
+   Pretendard Variable · 제목 700~800/-0.02em · 본문 400~500/1.62 · 최소 라벨 12.5px */
+
+:root{
+  --ink:#14121F;
+  --ink-2:#3D3A52;
+  --body:#4C4963;
+  --muted:#6E6A85;
+  --line:rgba(20,18,31,.10);
+  --line-2:rgba(20,18,31,.16);
+  --canvas:#F5F4FA;
+  --white:#fff;
+  --navy:#0B0A1E;
+  --navy-2:#161238;
+  --violet:#8A6BFF;
+  --violet-soft:#A98BFF;
+  --violet-pale:#EDE6FF;
+  --neon-rgb:169,139,255;
+  --early:#8A6BFF;
+  --normal:#5B49B8;
+  --late:#C2AEFF;
+  --radius:22px;
+  --shadow:0 1px 0 rgba(255,255,255,.7) inset, 0 2px 6px rgba(20,18,31,.05), 0 22px 44px -32px rgba(20,18,31,.45);
+  --ui:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Malgun Gothic","Segoe UI",Roboto,sans-serif;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--canvas);color:var(--body);
+  font-family:var(--ui);font-size:16px;font-weight:450;line-height:1.62;letter-spacing:-.004em;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;
+  font-variant-numeric:tabular-nums;
+  word-break:keep-all;overflow-wrap:break-word;
+}
+h1,h2,h3{color:var(--ink);margin:0;font-weight:760;letter-spacing:-.02em;line-height:1.3}
+p{margin:0}
+a{color:inherit}
+button{font-family:inherit;cursor:pointer}
+b,strong{font-weight:680;color:var(--ink)}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ── 상단 바 ─────────────────────────────── */
+.top{position:sticky;top:0;z-index:40;background:rgba(245,244,250,.82);backdrop-filter:blur(18px) saturate(1.4);
+  border-bottom:1px solid rgba(20,18,31,.07)}
+.top-in{max-width:1160px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:24px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none}
+.brand .mark{display:block;line-height:0}
+.brand-txt{display:flex;flex-direction:column;line-height:1.25}
+.brand-txt b{font-size:16.5px;font-weight:780;letter-spacing:-.02em;color:var(--ink)}
+.brand-txt i{font-style:normal;font-size:11.5px;font-weight:620;letter-spacing:.1em;color:#8B84A8}
+.nav{display:flex;gap:6px;margin-left:auto}
+.nav a{padding:8px 12px;border-radius:10px;font-size:14.5px;font-weight:560;color:var(--ink-2);text-decoration:none;transition:.18s}
+.nav a:hover{background:rgba(20,18,31,.05);color:var(--ink)}
+.top .btn.sm{padding:10px 16px;font-size:14px}
+
+/* ── 버튼 ───────────────────────────────── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:14px 22px;
+  font-size:15.5px;font-weight:660;letter-spacing:-.01em;text-decoration:none;border:1px solid transparent;transition:.18s}
+.btn.primary{background:linear-gradient(180deg,#8A6BFF,#6B4CE0);color:#fff;
+  box-shadow:0 1px 0 rgba(255,255,255,.24) inset,0 10px 24px -12px rgba(106,76,224,.85),0 0 0 1px rgba(169,139,255,.5)}
+.btn.primary:hover{background:linear-gradient(180deg,#9578FF,#7355E8);box-shadow:0 1px 0 rgba(255,255,255,.28) inset,0 14px 28px -12px rgba(106,76,224,.9),0 0 22px rgba(169,139,255,.45)}
+.btn.ghost{background:#fff;color:var(--ink);border-color:var(--line-2);box-shadow:0 1px 0 #fff inset,0 2px 8px rgba(20,18,31,.05)}
+.btn.ghost:hover{border-color:rgba(20,18,31,.3)}
+
+/* ── 히어로 ─────────────────────────────── */
+.hero{padding:28px 24px 0}
+.hero-in{max-width:1160px;margin:0 auto;border-radius:28px;padding:clamp(28px,4vw,52px);
+  background:
+    radial-gradient(120% 90% at 82% 8%,rgba(169,139,255,.30),transparent 58%),
+    radial-gradient(90% 80% at 12% 108%,rgba(106,76,224,.22),transparent 62%),
+    linear-gradient(158deg,#161238 0%,#100D26 58%,#0A0819 100%);
+  border:1px solid rgba(169,139,255,.22);
+  box-shadow:0 40px 80px -60px rgba(10,8,25,.9),0 0 0 1px rgba(255,255,255,.03) inset;
+  position:relative;overflow:hidden}
+.hero-in::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(169,139,255,.075) 1px,transparent 1px),linear-gradient(90deg,rgba(169,139,255,.075) 1px,transparent 1px);
+  background-size:46px 46px;mask-image:radial-gradient(70% 80% at 30% 20%,#000,transparent 78%)}
+.hero-in::after{content:"";position:absolute;left:8%;right:8%;top:0;height:1.5px;border-radius:2px;
+  background:linear-gradient(90deg,transparent,rgba(216,200,255,.9),transparent);opacity:.9;
+  animation:travel 13s ease-in-out infinite}
+@keyframes travel{0%,100%{opacity:.45;transform:translateX(-4%)}50%{opacity:.95;transform:translateX(4%)}}
+.hero-in>*{position:relative;z-index:1}
+.hero-in .hero-in-grid,.hero-in{display:grid}
+.hero-in{grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:clamp(24px,3vw,48px);align-items:center}
+.eyebrow{margin:0 0 16px;font-size:13px;font-weight:680;letter-spacing:.09em;color:#C3B1FF;text-transform:uppercase}
+.eyebrow.dark{color:#7A6BC4;letter-spacing:.1em;margin-bottom:10px}
+.hero h1{color:#fff;font-size:clamp(31px,4vw,47px);font-weight:790;line-height:1.24;letter-spacing:-.022em}
+.hero h1 em{font-style:normal;color:#D8C8FF;text-shadow:0 0 26px rgba(169,139,255,.55)}
+.lede{margin:18px 0 0;color:#C7C1DE;font-size:16.5px;line-height:1.68;max-width:44ch}
+.lede b{color:#fff;font-weight:660}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;padding:0;list-style:none}
+.chips li{font-size:12.8px;font-weight:620;letter-spacing:-.002em;color:#CFC6EC;padding:7px 12px;border-radius:999px;
+  background:rgba(255,255,255,.06);border:1px solid rgba(216,200,255,.22)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.hero-art svg{display:block;width:100%;height:auto;border-radius:26px;
+  box-shadow:0 30px 60px -40px rgba(0,0,0,.9),0 0 0 1px rgba(169,139,255,.18)}
+
+/* ── 섹션 공통 ──────────────────────────── */
+.sec-head{max-width:1160px;margin:0 auto 22px;padding:0 24px}
+.sec-head h2{font-size:clamp(23px,2.4vw,31px)}
+section{scroll-margin-top:78px}
+.calc,.how,.rates,.sources,.faq{padding:56px 0 0}
+.calc{padding-top:58px}
+
+/* ── 계산 그리드 ────────────────────────── */
+.calc-grid{max-width:1160px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:22px;align-items:start}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:clamp(20px,2.4vw,28px);box-shadow:var(--shadow)}
+.field{margin-bottom:20px}
+.field:last-of-type{margin-bottom:14px}
+.field label{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:14px;font-weight:660;color:var(--ink);margin-bottom:9px;letter-spacing:-.01em}
+.field label .hint{font-size:12.5px;font-weight:520;color:var(--muted)}
+.input-wrap{position:relative;display:flex;align-items:center}
+.input-wrap input{width:100%;border:1px solid var(--line-2);border-radius:12px;padding:14px 44px 14px 15px;
+  font-family:inherit;font-size:20px;font-weight:680;letter-spacing:-.01em;color:var(--ink);background:#FCFBFE;
+  font-variant-numeric:tabular-nums;min-height:52px}
+.input-wrap .unit{position:absolute;right:15px;font-size:15px;font-weight:620;color:var(--muted)}
+input:focus-visible,select:focus-visible,summary:focus-visible,.btn:focus-visible,a:focus-visible{
+  outline:2px solid rgba(138,107,255,.75);outline-offset:2px}
+.input-wrap input:focus{border-color:rgba(138,107,255,.75);background:#fff;box-shadow:0 0 0 4px rgba(169,139,255,.18)}
+select{width:100%;border:1px solid var(--line-2);border-radius:12px;padding:13px 14px;font-family:inherit;
+  font-size:15.5px;font-weight:620;color:var(--ink);background:#FCFBFE;min-height:48px;appearance:none;
+  background-image:linear-gradient(45deg,transparent 50%,#8B84A8 50%),linear-gradient(135deg,#8B84A8 50%,transparent 50%);
+  background-position:calc(100% - 19px) 21px,calc(100% - 14px) 21px;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+.help{margin-top:7px;font-size:13px;line-height:1.58;color:var(--muted)}
+.help b{font-weight:660;color:var(--ink-2)}
+.warn{margin-top:8px;font-size:13px;font-weight:600;color:#B4341F}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.range-row{display:flex;align-items:center;gap:14px}
+.range-row input[type=range]{flex:1;accent-color:#8A6BFF;height:26px}
+.range-row output{min-width:64px;text-align:center;font-size:15px;font-weight:700;color:var(--ink);
+  background:#F1EDFF;border:1px solid rgba(169,139,255,.4);border-radius:10px;padding:6px 8px}
+.panel-foot{display:flex;flex-direction:column;gap:10px;margin-top:6px;padding-top:18px;border-top:1px solid var(--line)}
+.panel-foot .btn{padding:12px 18px;font-size:14.5px}
+.privacy{font-size:12.5px;color:#8B84A8}
+
+/* ── 결과 ───────────────────────────────── */
+.result{display:flex;flex-direction:column;gap:14px}
+.verdict{background:linear-gradient(158deg,#161238,#0B0A1E);border-radius:var(--radius);padding:clamp(20px,2.4vw,26px);
+  border:1px solid rgba(169,139,255,.3);position:relative;overflow:hidden;
+  box-shadow:0 26px 50px -40px rgba(10,8,25,.95)}
+.verdict::after{content:"";position:absolute;left:0;right:0;top:0;height:1.5px;
+  background:linear-gradient(90deg,transparent,rgba(216,200,255,.85),transparent);animation:travel 12s ease-in-out infinite}
+.v-label{margin:0;font-size:13px;font-weight:640;letter-spacing:.02em;color:#AFA3D6}
+.v-main{margin:8px 0 0;font-size:clamp(19px,2vw,23px);font-weight:750;line-height:1.42;color:#fff;letter-spacing:-.015em}
+.v-main .em{color:#D8C8FF}
+.v-sub{margin:8px 0 0;font-size:14px;line-height:1.6;color:#B7ADD6}
+.v-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px;padding-top:16px;border-top:1px solid rgba(216,200,255,.18)}
+.v-stats div{min-width:0}
+.v-stats dd{line-height:1.45}
+.v-stats dt{font-size:12.5px;font-weight:600;color:#9C90C4;margin-bottom:4px}
+.v-stats dd{margin:0;font-size:16px;font-weight:720;color:#F4F0FF;letter-spacing:-.015em}
+.v-stats dd small{font-size:12px;font-weight:560;color:#B7ADD6}
+
+.cards{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 18px;box-shadow:0 1px 0 #fff inset,0 2px 6px rgba(20,18,31,.04)}
+.card.win{border-color:rgba(138,107,255,.55);box-shadow:0 0 0 1px rgba(169,139,255,.35),0 14px 30px -22px rgba(106,76,224,.7)}
+.card .head{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.card .name{font-size:15px;font-weight:700;color:var(--ink);letter-spacing:-.01em}
+.card .age{font-size:12.8px;font-weight:600;color:var(--muted)}
+.card .badge{margin-left:auto;font-size:12px;font-weight:680;color:#5B3FD0;background:#EFE9FF;border:1px solid rgba(169,139,255,.5);
+  border-radius:999px;padding:4px 10px;white-space:nowrap}
+.card .amt{margin:8px 0 0;font-size:27px;font-weight:760;color:var(--ink);letter-spacing:-.02em;line-height:1.2}
+.card .amt small{font-size:13.5px;font-weight:600;color:var(--muted);margin-left:5px}
+.card .rows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line-2)}
+.card .rows dt{font-size:12px;font-weight:600;color:#8B84A8;margin-bottom:3px;line-height:1.4}
+.card .rows dd{margin:0;font-size:13.5px;font-weight:670;color:var(--ink-2);letter-spacing:-.01em}
+.card .rows dd.pos{color:#2C6B4F}
+.card .rows dd.neg{color:#A83A28}
+
+/* ── 차트 ───────────────────────────────── */
+.chart-block{max-width:1160px;margin:22px auto 0;padding:0 24px}
+.chart-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:10px}
+.chart-head h3{font-size:17px;font-weight:730}
+.legend{display:flex;gap:14px;margin:0;padding:0;list-style:none}
+.legend li{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--ink-2)}
+.legend .k{width:18px;height:3px;border-radius:2px;display:block}
+.legend .k.early{background:var(--early)}
+.legend .k.normal{background:var(--normal)}
+.legend .k.late{background:var(--late);box-shadow:0 0 10px rgba(194,174,255,.9)}
+.chart-scroll{background:#fff;border:1px solid var(--line);border-radius:20px;padding:14px 10px 6px;box-shadow:var(--shadow);overflow-x:auto}
+#chart{display:block;width:100%;min-width:520px;height:auto}
+.chart-note{margin-top:10px;font-size:13px;color:var(--muted);line-height:1.6}
+
+/* ── 사이드 그리드 ──────────────────────── */
+.side-grid{max-width:1160px;margin:22px auto 0;padding:0 24px;display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.mini{background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(18px,2.2vw,24px);box-shadow:var(--shadow)}
+.mini h3{font-size:17px;font-weight:730;margin-bottom:8px}
+.mini-lede{font-size:14px;line-height:1.62;color:var(--body)}
+.mini-foot{margin-top:12px;font-size:12.8px;line-height:1.6;color:var(--muted)}
+.tbl-wrap{margin-top:14px;overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl caption{text-align:left;font-size:13.5px;font-weight:690;color:var(--ink);padding-bottom:8px;letter-spacing:-.01em}
+.tbl th,.tbl td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+.tbl th{font-size:12.5px;font-weight:660;color:#8B84A8;letter-spacing:.01em}
+.tbl td{font-weight:600;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.tbl tbody tr:last-child td{border-bottom:0}
+.tbl-note{margin-top:9px;font-size:12.8px;color:var(--muted);line-height:1.55}
+.ins-list{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.ins-list li{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:11px 13px;border-radius:12px;
+  background:#FAF9FE;border:1px solid var(--line);font-size:14px;font-weight:620;color:var(--ink-2)}
+.ins-list .pill{font-size:12.5px;font-weight:680;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.ins-list .ok{background:#E8F5EE;color:#276B4C;border:1px solid #BFE3CE}
+.ins-list .risk{background:#FDECEA;color:#A83A28;border:1px solid #F3C7C1}
+
+/* ── 주의 ───────────────────────────────── */
+.caution{max-width:1160px;margin:22px auto 0;padding:0 24px}
+.caution h3{font-size:15px;font-weight:720;margin-bottom:8px}
+.caution ul{list-style:none;margin:0;padding:16px 18px;display:grid;grid-template-columns:1fr 1fr;gap:10px 24px;
+  background:#FBFAFE;border:1px solid var(--line);border-radius:16px}
+.caution li{font-size:13.6px;line-height:1.6;color:var(--body);position:relative;padding-left:14px}
+.caution li::before{content:"";position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:#B3A6E8}
+
+/* ── 원리 ───────────────────────────────── */
+.how-grid{max-width:1160px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.how-grid article{background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(18px,2.2vw,24px);box-shadow:var(--shadow)}
+.how-grid .num{display:inline-block;font-size:12.5px;font-weight:720;letter-spacing:.1em;color:#7A6BC4;margin-bottom:10px}
+.how-grid h3{font-size:16.5px;font-weight:735;margin-bottom:8px;letter-spacing:-.015em}
+.how-grid p{font-size:14px;line-height:1.65}
+.how-grid .src{margin-top:12px;font-size:12.5px;color:var(--muted)}
+
+/* ── 지급률 ─────────────────────────────── */
+.rates-grid{max-width:1160px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.rates-grid .tbl-wrap{margin-top:0;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px;box-shadow:var(--shadow)}
+.rates-grid .wide{grid-column:1/-1}
+
+/* ── 출처 ───────────────────────────────── */
+.sources .tbl-wrap{max-width:1160px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:18px;padding:8px 20px 14px;box-shadow:var(--shadow);width:calc(100% - 48px)}
+.src-tbl td{white-space:normal}
+.src-tbl td:last-child{white-space:nowrap;color:var(--muted);font-weight:560}
+.src-tbl a{color:#5B3FD0;font-weight:620;text-decoration:none;border-bottom:1px solid rgba(138,107,255,.4)}
+.src-tbl a:hover{border-bottom-color:#8A6BFF}
+
+/* ── FAQ ────────────────────────────────── */
+.faq details{max-width:1160px;margin:0 auto 10px;background:#fff;border:1px solid var(--line);border-radius:16px;
+  padding:0 20px;box-shadow:0 1px 0 #fff inset,0 2px 6px rgba(20,18,31,.03);width:calc(100% - 48px)}
+.faq summary{cursor:pointer;list-style:none;padding:16px 0;font-size:15px;font-weight:680;color:var(--ink);display:flex;align-items:center;gap:10px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";margin-left:auto;font-size:19px;font-weight:500;color:#9A90BE;transition:.2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 0 18px;font-size:14.4px;line-height:1.7;color:var(--body);max-width:82ch}
+
+/* ── 면책 ───────────────────────────────── */
+.disclaimer{max-width:1160px;margin:38px auto 0;padding:0 24px}
+.disclaimer p{font-size:13.6px;line-height:1.68;color:var(--muted);background:#F1EFF8;border:1px solid var(--line);
+  border-radius:16px;padding:16px 18px}
+.disclaimer b{color:var(--ink-2)}
+
+/* ── 푸터 ───────────────────────────────── */
+footer{margin-top:48px;background:linear-gradient(158deg,#141130,#0A0819);color:#B7ADD6}
+.foot-in{max-width:1160px;margin:0 auto;padding:44px 24px 30px}
+.foot-top{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.brand.light .brand-txt b{color:#fff;font-size:15.5px}
+.brand.light .brand-txt i{color:#8C82B4}
+.foot-legal{font-size:13px;line-height:1.6;color:#9A90BE;max-width:52ch}
+.foot-legal b{color:#D8C8FF;font-weight:660}
+.pf-family{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:28px}
+.pf-tool{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:14px;border-radius:15px;
+  background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);text-decoration:none;color:#C7C1DE;transition:.18s}
+.pf-tool:hover{background:rgba(255,255,255,.09);border-color:rgba(216,200,255,.3);transform:translateY(-3px)}
+.pf-ico{flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:#DCD2FF}
+.pf-txt{display:flex;flex-direction:column;gap:3px;line-height:1.4;min-width:0}
+.pf-txt b{font-size:13px;font-weight:720;color:#fff}
+.pf-txt i{font-style:normal;font-size:12px;color:#9A90BE}
+.pf-tool.is-here{background:rgba(169,139,255,.16);border-color:rgba(169,139,255,.5)}
+.pf-tool.is-here .pf-ico{background:rgba(216,200,255,.16);color:#EDE6FF}
+.foot-base{display:flex;justify-content:space-between;gap:10px 20px;flex-wrap:wrap;padding-top:20px;margin-top:26px;
+  border-top:1px solid rgba(255,255,255,.1);font-size:12.4px;color:#8C82B4}
+
+/* ── 반응형 ─────────────────────────────── */
+@media (max-width:1080px){
+  .hero-in{grid-template-columns:1fr;gap:30px}
+  .hero-art{max-width:520px}
+}
+@media (max-width:960px){
+  .calc-grid{grid-template-columns:1fr}
+  .side-grid{grid-template-columns:1fr}
+  .how-grid{grid-template-columns:1fr}
+  .rates-grid{grid-template-columns:1fr}
+  .nav{display:none}
+  .caution ul{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  body{font-size:15.5px}
+  .top-in{padding:10px 16px;gap:12px}
+  .hero{padding:16px 12px 0}
+  .hero-in{padding:24px 20px;border-radius:22px}
+  .sec-head,.calc-grid,.chart-block,.side-grid,.caution,.how-grid,.rates-grid{padding-left:16px;padding-right:16px}
+  .sources .tbl-wrap,.faq details{width:calc(100% - 32px)}
+  .pf-family{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .v-stats{grid-template-columns:1fr 1fr}
+  .card .rows{grid-template-columns:1fr 1fr}
+  .two{grid-template-columns:1fr}
+  .foot-in{padding:34px 16px 24px}
+  .chart-scroll{padding:10px 6px 4px}
+  #chart{min-width:460px}
+}
+@media (max-width:400px){
+  .card .amt{font-size:24px}
+  .v-stats{gap:8px}
+  .chips li{font-size:12px;padding:6px 10px}
+  .brand-txt b{font-size:15px}
+  .top .btn.sm{padding:9px 12px;font-size:13px}
+  .pf-family>.pf-tool:last-child:nth-child(odd){grid-column:1/-1}
+  .pf-family>.pf-tool:last-child:nth-child(odd) .pf-txt{flex-direction:row;align-items:center;gap:8px;flex-wrap:wrap}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+
+/* ── 인쇄(A4) ───────────────────────────── */
+@page{size:A4;margin:9mm 11mm 10mm}
+@media print{
+  body{background:#fff;font-size:9.4pt;line-height:1.45;color:#111}
+  .top,.nav,.hero-art,.hero-cta,.chips,.panel,.legend,.how,.rates,.faq,.pf-family,.sources,
+  .hero-in::before,.hero-in::after,.chart-note,.mini-lede,.mini-foot{display:none!important}
+  .hero{padding:0}
+  .hero-in{background:#fff!important;border:0;box-shadow:none;padding:0;display:block;border-radius:0;margin:0}
+  .hero h1{color:#000;font-size:14pt;line-height:1.24;letter-spacing:-.02em}
+  .hero h1 em{color:#000;text-shadow:none}
+  .lede{color:#222;font-size:9pt;max-width:none;margin-top:2mm}
+  .lede b,.lede strong,.disclaimer b{color:#000!important}
+  .v-stats dd small{display:none}
+  .eyebrow{color:#555;font-size:8pt;margin:0 0 2mm}
+  .calc{padding:2mm 0 0}
+  .sec-head{padding:0;margin:0 0 2mm}
+  .sec-head h2{font-size:11pt}
+  .calc-grid{display:block;padding:0;margin:0}
+  .result{gap:2mm}
+  .verdict{background:#fff!important;border:1px solid #999;box-shadow:none;color:#000;padding:3mm}
+  .verdict::after{display:none}
+  .v-label,.v-sub{color:#333}
+  .v-main{color:#000;font-size:11pt;margin-top:1mm}
+  .v-main .em{color:#000}
+  .v-stats{margin-top:2mm;padding-top:2mm;border-top:1px solid #bbb;gap:2mm;grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  .v-stats dt{color:#444;font-size:8pt;margin:0}
+  .v-stats dd{color:#000;font-size:9pt}
+  .cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2mm;margin-top:2mm}
+  .card{box-shadow:none;border:1px solid #bbb;page-break-inside:avoid;padding:2.4mm;border-radius:2mm}
+  .card .name{font-size:9pt}.card .age{font-size:7.6pt}
+  .card .badge{display:none}
+  .card .amt{font-size:11pt;margin-top:1mm}
+  .card .amt small{font-size:7.6pt}
+  .card .rows{grid-template-columns:1fr;gap:0;border-top:1px solid #ddd;margin-top:1.6mm;padding-top:1.6mm}
+  .card .rows div{display:flex;justify-content:space-between;gap:4px;padding:.4mm 0}
+  .card .rows dt{font-size:7.4pt;margin:0}
+  .card .rows dd{font-size:7.8pt}
+  .chart-block{padding:0;margin:2.5mm 0 0}
+  .chart-scroll{background:#fff;border:1px solid #ccc;border-radius:1.5mm;padding:1.5mm 1.5mm .5mm;box-shadow:none;overflow:visible}
+  .chart-head{margin-bottom:1mm}
+  .chart-head h3{font-size:9pt}
+  #chart{min-width:0;width:100%;height:38mm}
+  .side-grid{display:grid;grid-template-columns:1fr 1fr;gap:2mm;padding:0;margin:2mm 0 0}
+  .mini{box-shadow:none;border:1px solid #bbb;page-break-inside:avoid;padding:2.4mm;border-radius:2mm;margin:0}
+  .mini h3{font-size:9pt;margin-bottom:1mm}
+  .ins-list{margin:1.4mm 0 0;gap:1mm}
+  .ins-list li{padding:1.2mm 1.8mm;font-size:7.8pt;border-radius:1.4mm}
+  .ins-list .pill{font-size:7.2pt;padding:.6mm 1.4mm}
+  .tbl-wrap{margin-top:1.4mm}
+  .tbl{font-size:7.8pt}
+  .tbl th,.tbl td{padding:.8mm 1.2mm}
+  .tbl caption{font-size:8pt;padding-bottom:.8mm}
+  .tbl-note{display:none}
+  .caution{padding:0;margin:2mm 0 0}
+  .caution h3{display:block!important;font-size:8.4pt;margin:0 0 1mm;color:#222}
+  .caution ul{background:#fff;border:1px solid #bbb;grid-template-columns:1fr 1fr;padding:2mm;gap:.8mm 4mm;border-radius:2mm}
+  .caution li{font-size:7.1pt;line-height:1.38}
+  .disclaimer{padding:0;margin:2mm 0 0}
+  .disclaimer p{background:#fff;border:1px solid #bbb;font-size:6.8pt;line-height:1.4;padding:1.6mm;border-radius:2mm}
+  footer{background:#fff;color:#333;margin-top:2mm}
+  .foot-in{padding:0}
+  .foot-legal{color:#333;font-size:7.2pt;max-width:none}
+  .foot-base{border-top:1px solid #bbb;color:#333;font-size:7pt;padding-top:1.5mm;margin-top:2mm}
+  .brand.light{display:none}
+  a{color:#000;text-decoration:none}
+}
+
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"연금 출발선","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":"ko","url":"https://hjj33776-lgtm.github.io/pension-start/","description":"국민연금 수령 시기(조기·정상·연기)별 월 수령액과 손익분기 나이를 비교하는 무료 계산 도구. 2026년 국민연금공단 고시·법령 기준.","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}
+</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#top" aria-label="연금 출발선 홈">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="34" height="34" role="presentation">
+          <defs>
+            <linearGradient id="mt" x1="0" y1="0" x2=".85" y2="1"><stop offset="0" stop-color="#9B7BFF"/><stop offset=".5" stop-color="#7A57F0"/><stop offset="1" stop-color="#4E33C4"/></linearGradient>
+            <linearGradient id="msh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".34"/><stop offset=".55" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+            <filter id="mg" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.2"/></filter>
+          </defs>
+          <rect width="64" height="64" rx="17" fill="url(#mt)"/>
+          <rect width="64" height="64" rx="17" fill="url(#msh)"/>
+          <rect x=".9" y=".9" width="62.2" height="62.2" rx="16.3" fill="none" stroke="#FFF" stroke-opacity=".34" stroke-width="1.1"/>
+          <g stroke="#fff" stroke-linecap="round" fill="none">
+            <path d="M18 21.6h28" stroke-width="3" stroke-opacity=".95"/>
+            <path d="M18 32h23" stroke-width="3" stroke-opacity=".82"/>
+            <path d="M18 42.4h17.5" stroke-width="3" stroke-opacity=".68"/>
+          </g>
+          <g fill="#fff"><circle cx="47.5" cy="21.6" r="2.1"/><circle cx="42.5" cy="32" r="2.1"/><circle cx="37" cy="42.4" r="2.1"/></g>
+          <rect x="15" y="15.6" width="3" height="32.8" rx="1.5" fill="#fff"/>
+          <rect x="15" y="15.6" width="3" height="32.8" rx="1.5" fill="#fff" filter="url(#mg)" opacity=".85"/>
+          <circle cx="16.5" cy="13.4" r="2.1" fill="#fff"/>
+        </svg>
+      </span>
+
+      <span class="brand-txt"><b>연금 출발선</b><i>PICKTELLER LAB</i></span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="#calc">계산</a>
+      <a href="#how">원리</a>
+      <a href="#rates">지급률 표</a>
+      <a href="#sources">출처</a>
+    </nav>
+    <a class="btn primary sm" href="#calc">내 연금 계산</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="hero-in">
+      <div class="hero-copy">
+        <p class="eyebrow">국민연금 수령 시기 비교 · 2026 기준</p>
+        <h1>60세, 65세, 70세<br><em>어느 출발선</em>이 유리할까</h1>
+        <p class="lede">시작을 5년 앞당기면 평생 월액이 30% 줄고, 5년 늦추면 36% 늘어납니다. 예상 연금액과 출생연도만 넣으면 세 갈래의 월 수령액과 <b>손익분기 나이</b>, 부분연기, 건강보험 피부양자 위험까지 한 화면에 정리합니다.</p>
+        <ul class="chips">
+          <li>입력값 서버 전송 0</li>
+          <li>공단 고시·법령 기준</li>
+          <li>2026-12-15 확인</li>
+          <li>로그인 없음</li>
+        </ul>
+        <div class="hero-cta">
+          <a class="btn primary" href="#calc">내 연금 계산하기</a>
+          <a class="btn ghost" href="#how">계산 원리 보기</a>
+        </div>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 440 366" role="presentation">
+          <defs>
+            <linearGradient id="artBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1A1540"/><stop offset=".62" stop-color="#110E2A"/><stop offset="1" stop-color="#0A0819"/></linearGradient>
+            <linearGradient id="b1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8F6DFF"/><stop offset="1" stop-color="#6B4CD8"/></linearGradient>
+            <linearGradient id="b2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#B49BFF"/><stop offset="1" stop-color="#8A6BFF"/></linearGradient>
+            <linearGradient id="b3" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F3EEFF"/><stop offset="1" stop-color="#BEA8FF"/></linearGradient>
+            <radialGradient id="bloom" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#A98BFF" stop-opacity=".34"/><stop offset="1" stop-color="#A98BFF" stop-opacity="0"/></radialGradient>
+            <filter id="ag" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="5"/></filter>
+          </defs>
+          <rect x="1" y="1" width="438" height="364" rx="26" fill="url(#artBg)"/>
+          <rect x="1.5" y="1.5" width="437" height="363" rx="25.5" fill="none" stroke="#A98BFF" stroke-opacity=".26"/>
+          <ellipse cx="330" cy="60" rx="200" ry="110" fill="url(#bloom)"/>
+          <rect x="48" y="1" width="344" height="1.8" rx=".9" fill="#D8C8FF" opacity=".8"/>
+
+          <text x="34" y="46" fill="#A99BD8" font-size="11.5" font-weight="640" letter-spacing=".12em">MONTHLY PENSION</text>
+          <text x="34" y="76" fill="#FFFFFF" font-size="23" font-weight="720" letter-spacing="-.02em">세 갈래 출발선</text>
+          <text x="34" y="100" fill="#9C90C4" font-size="12.5" font-weight="560">평생 받는 월 수령액으로 비교</text>
+
+          <!-- 앞당기기 -->
+          <text x="34" y="146" fill="#BCADEB" font-size="12.5" font-weight="660">앞당기기 · 60세</text>
+          <text x="406" y="146" fill="#BCADEB" font-size="12.5" font-weight="720" text-anchor="end">월 70만원</text>
+          <rect x="34" y="156" width="372" height="9" rx="4.5" fill="#2A2356"/>
+          <rect x="34" y="156" width="191" height="9" rx="4.5" fill="url(#b1)"/>
+
+          <!-- 정상 -->
+          <text x="34" y="204" fill="#E4DBFF" font-size="12.5" font-weight="660">정상 · 65세</text>
+          <text x="406" y="204" fill="#E4DBFF" font-size="12.5" font-weight="720" text-anchor="end">월 100만원</text>
+          <rect x="34" y="214" width="372" height="9" rx="4.5" fill="#2A2356"/>
+          <rect x="34" y="214" width="274" height="9" rx="4.5" fill="url(#b2)"/>
+
+          <!-- 늘추기 -->
+          <text x="34" y="262" fill="#FFFFFF" font-size="12.5" font-weight="700">늘추기 · 70세</text>
+          <text x="406" y="262" fill="#F3EEFF" font-size="12.5" font-weight="740" text-anchor="end">월 136만원</text>
+          <rect x="34" y="272" width="372" height="9" rx="4.5" fill="#2A2356"/>
+          <rect x="34" y="272" width="372" height="9" rx="4.5" fill="url(#b3)"/>
+          <rect x="34" y="272" width="372" height="9" rx="4.5" fill="#E3D8FF" filter="url(#ag)" opacity=".45"/>
+
+          <rect x="300" y="286" width="106" height="30" rx="15" fill="rgba(169,139,255,.18)" stroke="#B79BFF" stroke-opacity=".75"/>
+          <text x="353" y="306" fill="#E9E1FF" font-size="12.5" font-weight="740" text-anchor="middle">＋36% 평생</text>
+
+          <line x1="34" y1="334" x2="406" y2="334" stroke="#A98BFF" stroke-opacity=".2"/>
+          <text x="34" y="352" fill="#857BAE" font-size="11" font-weight="560">2026 국민연금공단 노령연금 안내 · 법 제62조·제63조</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="calc" id="calc">
+    <div class="sec-head">
+      <p class="eyebrow dark">STEP 01 — 내 숫자 넣기</p>
+      <h2>세 가지만 고르면 끝납니다</h2>
+    </div>
+
+    <div class="calc-grid">
+      <form class="panel" id="form" novalidate>
+        <div class="field">
+          <label for="monthly">예상 월 연금액 <span class="hint">부양가족연금 제외</span></label>
+          <div class="input-wrap">
+            <input id="monthly" type="text" inputmode="numeric" autocomplete="off" value="1,000,000" aria-describedby="monthly-help">
+            <span class="unit">원</span>
+          </div>
+          <p class="help" id="monthly-help">공단 앱·홈페이지의 <b>예상연금액</b>(부양가족연금 별도)을 그대로 넣으세요. 모르면 그대로 두고 비교만 해도 됩니다.</p>
+          <p class="warn" id="monthly-warn" hidden>10만~500만원 사이로 넣어 주세요.</p>
+        </div>
+
+        <div class="field">
+          <label for="byear">출생연도</label>
+          <select id="byear"></select>
+          <p class="help" id="age-help">정상 수령 65세 · 조기 수령 60세</p>
+        </div>
+
+        <div class="two">
+          <div class="field">
+            <label for="early">앞당기기</label>
+            <select id="early"></select>
+          </div>
+          <div class="field">
+            <label for="late">늦추기</label>
+            <select id="late"></select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="age">비교 기준 나이 <span class="hint">몇 살까지 받는다고 볼까</span></label>
+          <div class="range-row">
+            <input id="age" type="range" min="70" max="100" step="1" value="85">
+            <output id="age-out" for="age">85세</output>
+          </div>
+          <p class="help">사망 시점은 알 수 없습니다. 기대여명(2026년 65세 남성 약 20년·여성 약 24년)을 참고해 80~90세 사이로 두고 보는 경우가 많습니다.</p>
+        </div>
+
+        <div class="panel-foot">
+          <button class="btn primary" type="button" id="reset">예시값으로 되돌리기</button>
+          <span class="privacy">입력값은 이 브라우저 안에서만 계산됩니다 · 저장·전송 없음</span>
+        </div>
+      </form>
+
+      <aside class="result" aria-live="polite">
+        <div class="verdict">
+          <p class="v-label" id="v-label">85세까지 받는다면</p>
+          <p class="v-main" id="v-main">—</p>
+          <p class="v-sub" id="v-sub">—</p>
+          <div class="v-stats" id="v-stats"></div>
+        </div>
+
+        <ul class="cards" id="cards"></ul>
+      </aside>
+    </div>
+
+    <div class="chart-block">
+      <div class="chart-head">
+        <h3>나이별 누적 수령액</h3>
+        <ul class="legend" id="legend">
+          <li><i class="k early"></i>앞당기기</li>
+          <li><i class="k normal"></i>정상</li>
+          <li><i class="k late"></i>늦추기</li>
+        </ul>
+      </div>
+      <div class="chart-scroll">
+        <svg id="chart" viewBox="0 0 760 320" role="img" aria-labelledby="chart-title">
+          <title id="chart-title">나이별 누적 수령액 비교 그래프</title>
+          <g id="chart-grid"></g>
+          <g id="chart-lines"></g>
+          <g id="chart-marks"></g>
+        </svg>
+      </div>
+      <p class="chart-note" id="chart-note">—</p>
+    </div>
+
+    <div class="side-grid">
+      <div class="mini">
+        <h3>절반만 늦추면?</h3>
+        <p class="mini-lede">연금의 일부만 연기할 수 있습니다(50~90%, 10% 단위). 늦춘 몫에만 가산이 붙고, 나머지는 지금 받습니다.</p>
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <caption class="sr">부분연기 비율별 월 수령액</caption>
+            <thead><tr><th scope="col">늦추는 몫</th><th scope="col">지금 받는 금액</th><th scope="col"><span id="partial-years">5</span>년 뒤부터</th></tr></thead>
+            <tbody id="partial-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="mini">
+        <h3>건강보험 피부양자, 유지될까</h3>
+        <p class="mini-lede">직장가입자 가족으로 얹혀 지내던 분은 <b>모든 소득 합계 연 2,000만원</b>을 넘으면 피부양자에서 빠지고 지역가입자 보험료가 새로 붙습니다. 연금만으로 판정해 봤습니다.</p>
+        <ul class="ins-list" id="ins-list"></ul>
+        <p class="mini-foot">재산세 과표 5.4억 초과 시 기준이 더 엄격해집니다(연 1,000만원). 부부 중 한 명만 넘어도 두 사람 모두 자격을 잃습니다.</p>
+      </div>
+    </div>
+
+    <div class="caution">
+      <h3>계산에 넣지 않은 것</h3>
+      <ul>
+        <li><b>일하는 소득</b> — 연금을 받으면서 월평균소득금액이 <b>519만원</b>(2026년 A값 3,193,511원 + 200만원)을 넘으면 최대 50%까지 깎입니다. 조기 수령 중이면 그 기간 지급이 멈춥니다.</li>
+        <li><b>세금</b> — 표시 금액은 세전입니다. 연금소득세와 건강보험료는 별도로 떼어 갑니다.</li>
+        <li><b>부양가족연금</b> — 배우자 월 25,550원, 자녀·부모 월 17,030원(2026). 감액·가산 대상이 아니라 어느 쪽을 골라도 차이가 거의 없습니다.</li>
+        <li><b>기초연금</b> — 국민연금을 늘리면 기초연금이 줄 수 있습니다(소득인정액 반영).</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="how" id="how">
+    <div class="sec-head">
+      <p class="eyebrow dark">STEP 02 — 왜 차이가 나나</p>
+      <h2>세 가지 규칙만 알면 됩니다</h2>
+    </div>
+    <div class="how-grid">
+      <article>
+        <span class="num">01</span>
+        <h3>앞당기면 1년에 6%씩 깎입니다</h3>
+        <p>최대 5년(60세)까지 앞당길 수 있고, 5년이면 지급률이 70%로 떨어집니다. 깎인 비율은 <b>평생</b> 그대로 갑니다. 나중에 원래대로 돌아오지 않습니다.</p>
+        <p class="src">국민연금법 제63조 제2항 · 공단 지급률 70·76·82·88·94%</p>
+      </article>
+      <article>
+        <span class="num">02</span>
+        <h3>늦추면 1년에 7.2%씩 붙습니다</h3>
+        <p>최대 5년(70세)까지 미룰 수 있고, 5년이면 136%가 됩니다. 50~90%만 골라 미루는 부분연기도 가능합니다. 대신 그 기간에는 한 푼도 받지 못합니다.</p>
+        <p class="src">국민연금법 제62조 · 월 0.6%, 최대 36% 가산</p>
+      </article>
+      <article>
+        <span class="num">03</span>
+        <h3>손익분기 나이가 답을 가릅니다</h3>
+        <p>“더 오래 살수록 늦게 받는 쪽이 유리”는 말은 맞지만, 기준점이 있습니다. 이 도구는 두 선택의 누적액이 같아지는 나이를 계산해 함께 보여 줍니다.</p>
+        <p class="src">월 단위 누적액 대조 · 사망 시점은 가정값</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="rates" id="rates">
+    <div class="sec-head">
+      <p class="eyebrow dark">STEP 03 — 근거 숫자</p>
+      <h2>지급률과 지급개시연령</h2>
+    </div>
+    <div class="rates-grid">
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <caption>앞당기기(조기노령연금) 지급률</caption>
+          <thead><tr><th scope="col">앞당긴 기간</th><th scope="col">지급률</th><th scope="col">월액(정상 100만원 기준)</th></tr></thead>
+          <tbody>
+            <tr><td>5년</td><td>70%</td><td>700,000원</td></tr>
+            <tr><td>4년</td><td>76%</td><td>760,000원</td></tr>
+            <tr><td>3년</td><td>82%</td><td>820,000원</td></tr>
+            <tr><td>2년</td><td>88%</td><td>880,000원</td></tr>
+            <tr><td>1년</td><td>94%</td><td>940,000원</td></tr>
+          </tbody>
+        </table>
+        <p class="tbl-note">청구가 늦으면 한 달에 0.5%포인트씩 더해집니다(법 제63조 제2항).</p>
+      </div>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <caption>늦추기(연기연금) 가산률</caption>
+          <thead><tr><th scope="col">늦춘 기간</th><th scope="col">받는 비율</th><th scope="col">월액(정상 100만원 기준)</th></tr></thead>
+          <tbody>
+            <tr><td>1년</td><td>107.2%</td><td>1,072,000원</td></tr>
+            <tr><td>2년</td><td>114.4%</td><td>1,144,000원</td></tr>
+            <tr><td>3년</td><td>121.6%</td><td>1,216,000원</td></tr>
+            <tr><td>4년</td><td>128.8%</td><td>1,288,000원</td></tr>
+            <tr><td>5년</td><td>136%</td><td>1,360,000원</td></tr>
+          </tbody>
+        </table>
+        <p class="tbl-note">50·60·70·80·90% 중 골라 일부만 늦출 수 있습니다.</p>
+      </div>
+      <div class="tbl-wrap wide">
+        <table class="tbl">
+          <caption>출생연도별 수령 나이</caption>
+          <thead><tr><th scope="col">출생연도</th><th scope="col">정상 수령</th><th scope="col">조기 수령(5년)</th></tr></thead>
+          <tbody>
+            <tr><td>1952년 이전</td><td>60세</td><td>55세</td></tr>
+            <tr><td>1953~1956년</td><td>61세</td><td>56세</td></tr>
+            <tr><td>1957~1960년</td><td>62세</td><td>57세</td></tr>
+            <tr><td>1961~1964년</td><td>63세</td><td>58세</td></tr>
+            <tr><td>1965~1968년</td><td>64세</td><td>59세</td></tr>
+            <tr><td>1969년 이후</td><td>65세</td><td>60세</td></tr>
+          </tbody>
+        </table>
+        <p class="tbl-note">조기·연기 모두 가입기간 10년 이상이 조건입니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sources" id="sources">
+    <div class="sec-head">
+      <p class="eyebrow dark">STEP 04 — 출처</p>
+      <h2>숫자는 여기서 가져왔습니다</h2>
+    </div>
+    <div class="tbl-wrap">
+      <table class="tbl src-tbl">
+        <caption class="sr">출처 목록</caption>
+        <thead><tr><th scope="col">무엇</th><th scope="col">근거</th><th scope="col">확인일</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>지급개시연령·조기 지급률·연기 가산률·부분연기·부양가족연금</td>
+            <td><a href="https://nps.or.kr/pnsinfo/ntpsklg/getOHAF0056M0.do" target="_blank" rel="noopener">국민연금공단 「노령연금」 안내</a></td>
+            <td>2026-12-15</td>
+          </tr>
+          <tr>
+            <td>조기노령연금 지급률(70~94%)·부양가족연금 제외 규정</td>
+            <td><a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B5%AD%EB%AF%BC%EC%97%B0%EA%B8%88%EB%B2%95%EC%A0%9C61%EC%A1%B0" target="_blank" rel="noopener">국민연금법 제61조·제63조</a></td>
+            <td>2026-12-15</td>
+          </tr>
+          <tr>
+            <td>연기 가산(월 0.6%), 부분연기 50~90%</td>
+            <td><a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B5%AD%EB%AF%BC%EC%97%B0%EA%B8%88%EB%B2%95%EC%A0%9C62%EC%A1%B0" target="_blank" rel="noopener">국민연금법 제62조</a></td>
+            <td>2026-12-15</td>
+          </tr>
+          <tr>
+            <td>소득활동 감액 기준(A값+200만원, 2026년 519만원)·A값 3,193,511원</td>
+            <td><a href="https://nps.or.kr/pnsinfo/ntpsklg/getOHAF0056M0.do" target="_blank" rel="noopener">국민연금공단 「소득활동에 따른 노령연금액」</a></td>
+            <td>2026-12-15</td>
+          </tr>
+          <tr>
+            <td>건강보험 피부양자 소득·재산 요건(연 2,000만원·과표 5.4억/9억)</td>
+            <td><a href="https://www.nhis.or.kr/nhis/policy/wbhada07400m01.do" target="_blank" rel="noopener">국민건강보험공단 「피부양자 자격 인정기준」</a> · <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B5%AD%EB%AF%BC%EA%B1%B4%EA%B0%95%EB%B3%B4%ED%97%98%EB%B2%95%20%EC%8B%9C%ED%96%89%EA%B7%9C%EC%B9%99" target="_blank" rel="noopener">시행규칙 별표 1의2</a></td>
+            <td>2026-12-15</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="faq">
+    <div class="sec-head">
+      <p class="eyebrow dark">자주 묻는 것</p>
+      <h2>헷갈리는 부분만 짧게</h2>
+    </div>
+    <details>
+      <summary>깎인 연금, 나중에 원래대로 돌아오나요?</summary>
+      <p>돌아오지 않습니다. 조기노령연금은 “생존하는 동안” 낮아진 지급률이 그대로 적용됩니다. 다만 수령 중에 소득이 없어지면 그때부터는 감액 없이 받을 수 있는 경우가 있고, 이는 소득활동에 따른 감액과 다른 규정입니다.</p>
+    </details>
+    <details>
+      <summary>연기를 신청했다가 마음을 바꿀 수 있나요?</summary>
+      <p>가능합니다. 연기 신청 후에도 지급을 다시 받을 수 있고, 그때까지 늦춘 개월 수만큼 가산이 붙습니다. 여러 번 나눠 신청하면 연기 기간 중에는 이전 연기의 가산금이 지급되지 않는다는 점만 주의하세요.</p>
+    </details>
+    <details>
+      <summary>연기하면 무조건 유리한가요?</summary>
+      <p>아닙니다. 5년 연기는 손익분기 나이가 대략 84세 근처가 됩니다(정상 수령액 100만원 가정). 그 전에 사망하면 손해이고, 아플 때 쓸 돈을 그만큼 못 받게 됩니다. 그래서 이 도구는 “몇 살까지”를 직접 바꿔 볼 수 있게 만들었습니다.</p>
+    </details>
+    <details>
+      <summary>부분연기는 어떻게 계산되나요?</summary>
+      <p>늦춘 몫에만 가산이 붙습니다. 예를 들어 50%만 5년 늦추면 나머지 50%는 65세부터 그대로 받고, 늦춘 50%는 70세부터 136%로 받습니다. 위 표의 “지금 받는 금액 / N년 뒤부터” 줄이 그 결과입니다.</p>
+    </details>
+    <details>
+      <summary>건강보험료도 계산해 주나요?</summary>
+      <p>얼마가 나올지는 지역가입자 보험료 산정(소득·재산 점수)을 함께 봐야 해서 이 도구의 범위 밖입니다. 대신 <b>피부양자에서 빠지는지</b>는 연 2,000만원 기준으로 바로 판정해 드립니다. 빠진 뒤의 보험료는 공단 모의계산이나 지사 상담으로 확인하세요.</p>
+    </details>
+    <details>
+      <summary>가입기간이 10년이 안 되면요?</summary>
+      <p>조기·연기 모두 가입기간 10년 이상이 조건입니다. 10년이 안 되면 반환일시금 대상이 되므로 이 계산이 적용되지 않습니다. 공단 앱에서 가입기간을 먼저 확인하세요.</p>
+    </details>
+  </section>
+
+  <section class="disclaimer">
+    <p><b>알려 둡니다.</b> 국민연금공단·정부기관의 공식 서비스가 아닙니다. 표시 금액은 넣으신 값을 기준으로 한 <b>예상치</b>이며, 실제 수령액은 가입기간·기준소득월액·재평가율·수급 시점에 따라 달라집니다. 세금·건강보험료·기초연금 변동은 반영하지 않았습니다. 신청 전 공단(1355) 상담이나 지사 확인을 권합니다.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-in">
+    <div class="foot-top">
+      <a class="brand light" href="#top">
+        <span class="mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="30" height="30" role="presentation">
+            <rect width="64" height="64" rx="17" fill="#7A57F0"/>
+            <rect x=".9" y=".9" width="62.2" height="62.2" rx="16.3" fill="none" stroke="#FFF" stroke-opacity=".4" stroke-width="1.1"/>
+            <g stroke="#fff" stroke-linecap="round" fill="none">
+              <path d="M18 21.6h28" stroke-width="3" stroke-opacity=".95"/>
+              <path d="M18 32h23" stroke-width="3" stroke-opacity=".82"/>
+              <path d="M18 42.4h17.5" stroke-width="3" stroke-opacity=".68"/>
+            </g>
+            <g fill="#fff"><circle cx="47.5" cy="21.6" r="2.1"/><circle cx="42.5" cy="32" r="2.1"/><circle cx="37" cy="42.4" r="2.1"/></g>
+            <rect x="15" y="15.6" width="3" height="32.8" rx="1.5" fill="#fff"/>
+            <circle cx="16.5" cy="13.4" r="2.1" fill="#fff"/>
+          </svg>
+        </span>
+
+        <span><b>Pickteller Labs</b><i>작은 회사를 위한 계산 도구를 만듭니다</i></span>
+      </a>
+      <p class="foot-legal"><b>연금 출발선</b> 공단·정부 공식 서비스가 아닙니다. 법령·고시 확인일 2026-12-15, 금액은 세전 예상치입니다.</p>
+    </div>
+
+    <nav class="pf-family" aria-label="Pickteller 무료 도구">
+      <a class="pf-tool" href="https://tax.pickteller.com/">
+        <span class="pf-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" role="presentation"><circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7.4V12l3.4 2.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+        <span class="pf-txt"><b>환급시계</b><i>연말정산 환급액 계산</i></span>
+      </a>
+      <a class="pf-tool" href="https://forms.pickteller.com/">
+        <span class="pf-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" role="presentation"><path d="M6.4 3.6h7.2l4 4v12.8H6.4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.4 12h5.2M9.4 15.4h3.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+        <span class="pf-txt"><b>서식자판기</b><i>내용증명·계약서 작성</i></span>
+      </a>
+      <a class="pf-tool" href="https://quote.pickteller.com/">
+        <span class="pf-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" role="presentation"><path d="M9.6 6.4C7 7.6 5.6 9.8 5.6 12.4v5.2h5.2v-5.2H8.2c0-1.6.8-2.9 2.4-3.6zM18 6.4c-2.6 1.2-4 3.4-4 6v5.2h5.2v-5.2h-2.6c0-1.6.8-2.9 2.4-3.6z" fill="currentColor"/></svg></span>
+        <span class="pf-txt"><b>견적방패</b><i>프리랜서 견적·인보이스</i></span>
+      </a>
+      <a class="pf-tool" href="https://payout.pickteller.com/">
+        <span class="pf-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" role="presentation"><path d="M12 4.4v10.2M8.2 11l3.8 3.8L15.8 11" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 17.4h14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+        <span class="pf-txt"><b>정산저울</b><i>디지털 상품 정산 비교</i></span>
+      </a>
+      <a class="pf-tool" href="https://seller.pickteller.com/">
+        <span class="pf-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" role="presentation"><path d="M12.7 4.2h5.4a1.7 1.7 0 0 1 1.7 1.7v5.4a1.7 1.7 0 0 1-.5 1.2l-6.4 6.4a1.7 1.7 0 0 1-2.4 0l-4.8-4.8a1.7 1.7 0 0 1 0-2.4l6-6a1.7 1.7 0 0 1 1-.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="15.6" cy="8.4" r="1.3" fill="currentColor"/></svg></span>
+        <span class="pf-txt"><b>팔면얼마</b><i>국내 셀러 수수료 계산</i></span>
+      </a>
+      <a class="pf-tool" href="https://homeshop.pickteller.com/">
+        <span class="pf-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" role="presentation"><rect x="3.6" y="4.4" width="16.8" height="15.2" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3.6 9.2h16.8M7.6 13h3.4M7.6 16.4h6.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+        <span class="pf-txt"><b>진짜총액</b><i>할부·이자 걷어낸 실구매가</i></span>
+      </a>
+      <a class="pf-tool" href="https://care.pickteller.com/">
+        <span class="pf-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" role="presentation"><path d="M12 19.2s-7-4.2-7-8.7A3.9 3.9 0 0 1 12 7.6a3.9 3.9 0 0 1 7 2.9c0 4.5-7 8.7-7 8.7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 10.8v3.6M10.2 12.6h3.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+        <span class="pf-txt"><b>효도영수증</b><i>복지용구 160만원 한도</i></span>
+      </a>
+      <a class="pf-tool" href="https://stay.pickteller.com/">
+        <span class="pf-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" role="presentation"><path d="M4 20V11.6L12 4.6l8 7V20h-5.4v-5.2h-5.2V20z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.4 16.4h7.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+        <span class="pf-txt"><b>요양갈림길</b><i>재가 vs 요양원 비용</i></span>
+      </a>
+      <a class="pf-tool is-here" href="#top" aria-current="page">
+        <span class="pf-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" role="presentation"><path d="M5.6 8.2h12.8M5.6 12.6h12.8M5.6 17h8.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M3.4 5.6v13.6" fill="none" stroke="#D8C8FF" stroke-width="1.9" stroke-linecap="round"/></svg></span>
+        <span class="pf-txt"><b>연금 출발선</b><i>국민연금 수령 시기 비교</i></span>
+      </a>
+    </nav>
+
+    <div class="foot-base">
+      <span>© 2026 Pickteller · 법령·고시 확인일 2026-12-15</span>
+      <span>입력값은 브라우저 안에서만 계산됩니다 · 쿠키·분석 도구 없음 · 웹폰트 1개만 CDN에서 받아옵니다</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* 연금 출발선 — 계산 엔진
+   근거(2026-12-15 확인):
+   · 국민연금법 제61조·제62조·제63조, 국민연금공단 「노령연금」 안내
+     - 지급개시연령: 1952년 이전 60 / 1953~56 61 / 1957~60 62 / 1961~64 63 / 1965~68 64 / 1969~ 65
+     - 조기 지급률: 5년 전 70% ~ 1년 전 94% (1개월 0.5%p)
+     - 연기 가산: 1개월 0.6%(1년 7.2%), 최대 5년 36%, 부분연기 50~90%
+   · 국민건강보험법 시행규칙 별표 1의2: 피부양자 소득요건 = 모든 소득 합계 연 2,000만원 이하
+*/
+(function () {
+  'use strict';
+
+  var A_VALUE_2026 = 3193511;          // 2026년 A값
+  var WORK_DEDUCT_LIMIT = A_VALUE_2026 + 2000000; // 소득활동 감액 기준 5,190,000원
+  var INSURANCE_LIMIT = 20000000;      // 피부양자 소득요건
+  var EARLY_MAX = 5, LATE_MAX = 5;
+
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* ── 숫자·금액 ───────────────────────────── */
+  function comma(n) {
+    return new Intl.NumberFormat('ko-KR').format(n);
+  }
+  function krw(n) {
+    n = Math.round(n);
+    var neg = n < 0;
+    n = Math.abs(n);
+    var eok = Math.floor(n / 100000000);
+    var man = Math.floor((n % 100000000) / 10000);
+    var won = n % 10000;
+    var part = [];
+    if (eok) part.push(comma(eok) + '억');
+    if (man) part.push(comma(man) + '만');
+    if (!eok && !man) part.push(comma(won));
+    return (neg ? '−' : '') + part.join(' ') + '원';
+  }
+  function krwSigned(n) {
+    var r = Math.round(n);
+    if (r === 0) return '±0원';
+    return (r > 0 ? '＋' : '−') + krw(Math.abs(r));
+  }
+  function wonFull(n) { return comma(Math.round(n)) + '원'; }
+  function ageLabel(age) { return age + '세'; }
+  function beLabel(yearsIn) {
+    var m = Math.round(yearsIn * 12);
+    var y = Math.floor(m / 12), rest = m % 12;
+    if (rest === 0) return y + '세';
+    return y + '세 ' + rest + '개월';
+  }
+
+  /* ── 제도 규칙 ───────────────────────────── */
+  function normalAge(by) {
+    if (by <= 1952) return 60;
+    if (by <= 1956) return 61;
+    if (by <= 1960) return 62;
+    if (by <= 1964) return 63;
+    if (by <= 1968) return 64;
+    return 65;
+  }
+  var EARLY_RATE = { 1: 0.94, 2: 0.88, 3: 0.82, 4: 0.76, 5: 0.70 };
+  function lateFactor(years) { return 1 + 0.072 * years; }
+
+  /* ── 누적액 ─────────────────────────────── */
+  function cumulative(startAge, monthly, untilAge) {
+    if (untilAge <= startAge) return 0;
+    return monthly * (untilAge - startAge) * 12;
+  }
+  function partial(monthly, ratio, years, untilAge, fromAge) {
+    // fromAge = 정상 수령 나이. ratio만큼 years년 늦춤
+    var nowM = monthly * (1 - ratio);
+    var laterM = monthly * (1 - ratio) + monthly * ratio * lateFactor(years);
+    if (untilAge <= fromAge) return { now: 0, later: 0, total: 0, nowM: nowM, laterM: laterM };
+    var deferEnd = fromAge + years;
+    var nowMonths = (Math.min(untilAge, deferEnd) - fromAge) * 12;
+    var laterMonths = Math.max(0, untilAge - deferEnd) * 12;
+    return {
+      now: nowM * nowMonths, later: laterM * laterMonths,
+      total: nowM * nowMonths + laterM * laterMonths, nowM: nowM, laterM: laterM
+    };
+  }
+
+  /* ── 상태 ───────────────────────────────── */
+  var state = { monthly: 1000000, byear: 1969, early: 5, late: 5, until: 85 };
+
+  /* ── 컨트롤 채우기 ──────────────────────── */
+  var selBy = $('byear'), selEarly = $('early'), selLate = $('late');
+  (function fillSelects() {
+    var opts = '';
+    for (var y = 1950; y <= 1990; y++) {
+      opts += '<option value="' + y + '"' + (y === state.byear ? ' selected' : '') + '>' + y + '년생</option>';
+    }
+    selBy.innerHTML = opts;
+    syncAgeOptions();
+  })();
+
+  function syncAgeOptions() {
+    var A = normalAge(state.byear);
+    var e = '';
+    for (var k = 1; k <= EARLY_MAX; k++) {
+      e += '<option value="' + k + '"' + (k === state.early ? ' selected' : '') + '>' + k + '년 앞당기기 · ' + (A - k) + '세 · 월 ' + Math.round(EARLY_RATE[k] * 100) + '%</option>';
+    }
+    selEarly.innerHTML = e;
+    var l = '';
+    for (var j = 1; j <= LATE_MAX; j++) {
+      l += '<option value="' + j + '"' + (j === state.late ? ' selected' : '') + '>' + j + '년 늦추기 · ' + (A + j) + '세 · 월 ' + (Math.round(lateFactor(j) * 1000) / 10) + '%</option>';
+    }
+    selLate.innerHTML = l;
+    var nowAge = 2026 - state.byear;
+    $('age-help').innerHTML = '정상 수령 <b>' + A + '세</b> · 조기 수령 <b>' + (A - 5) + '세</b>부터 · 2026년 기준 만 <b>' + nowAge + '세</b>';
+  }
+
+  /* ── 입력 바인딩 ───────────────────────── */
+  var inputMonthly = $('monthly');
+  function parseMoney(str) { return Number(String(str).replace(/[^0-9]/g, '')) || 0; }
+
+  inputMonthly.addEventListener('input', function () {
+    var raw = parseMoney(this.value);
+    if (this.value !== '') this.value = raw ? comma(raw) : '';
+    state.monthly = raw;
+    render();
+  });
+  inputMonthly.addEventListener('blur', function () {
+    if (state.monthly < 100000 || state.monthly > 5000000) {
+      this.value = comma(state.monthly || 0);
+    }
+  });
+  selBy.addEventListener('change', function () { state.byear = +this.value; syncAgeOptions(); render(); });
+  selEarly.addEventListener('change', function () { state.early = +this.value; render(); });
+  selLate.addEventListener('change', function () { state.late = +this.value; render(); });
+  $('age').addEventListener('input', function () {
+    state.until = +this.value;
+    $('age-out').textContent = state.until + '세';
+    render();
+  });
+  $('reset').addEventListener('click', function () {
+    state = { monthly: 1000000, byear: 1969, early: 5, late: 5, until: 85 };
+    inputMonthly.value = comma(state.monthly);
+    selBy.value = '1969'; selEarly.value = '5'; selLate.value = '5';
+    $('age').value = '85'; $('age-out').textContent = '85세';
+    syncAgeOptions(); render();
+  });
+
+  /* ── 렌더 ───────────────────────────────── */
+  function render() {
+    var m0 = state.monthly;
+    var valid = m0 >= 100000 && m0 <= 5000000;
+    $('monthly-warn').hidden = valid;
+    var A = normalAge(state.byear);
+    var k = state.early, j = state.late, T = state.until;
+
+    var mEarly = m0 * EARLY_RATE[k];
+    var mLate = m0 * lateFactor(j);
+    var earlyStart = A - k, lateStart = A + j;
+
+    var cEarly = cumulative(earlyStart, mEarly, T);
+    var cNorm = cumulative(A, m0, T);
+    var cLate = cumulative(lateStart, mLate, T);
+
+    /* 손익분기 */
+    var beEarlyNorm = (m0 * A - mEarly * earlyStart) / (m0 - mEarly);
+    var beNormLate = (mLate * lateStart - m0 * A) / (mLate - m0);
+
+    /* 승자 */
+    var opts = [
+      { key: 'early', name: '앞당기기', age: earlyStart, monthly: mEarly, cum: cEarly, months: beEarlyNorm },
+      { key: 'normal', name: '정상 수령', age: A, monthly: m0, cum: cNorm, months: null },
+      { key: 'late', name: '늦추기', age: lateStart, monthly: mLate, cum: cLate, months: beNormLate }
+    ];
+    var win = opts.slice().sort(function (a, b) { return b.cum - a.cum; })[0];
+    var winName = win.key === 'early' ? '앞당기기(' + earlyStart + '세)' : win.key === 'late' ? '늦추기(' + lateStart + '세)' : '정상 수령(' + A + '세)';
+
+    /* 판정 밴드 */
+    $('v-label').textContent = T + '세까지 받는다면';
+    var best = win.cum;
+    var second = opts.slice().sort(function (a, b) { return b.cum - a.cum; })[1];
+    if (!valid) {
+      $('v-main').textContent = '예상 월 연금액을 10만~500만원 사이로 넣어 주세요';
+      $('v-sub').textContent = '금액을 고치면 바로 다시 계산됩니다.';
+    } else if (T <= lateStart) {
+      $('v-main').innerHTML = '<span class="em">' + winName + '</span>가 ' + krw(best - second.cum) + ' 더 많습니다';
+      $('v-sub').textContent = '늦추기(' + lateStart + '세부터)는 ' + T + '세까지 아직 한 푼도 받지 못해 누적이 0원입니다. 늦추기가 정상 수령을 앞지르는 나이는 ' + beLabel(beNormLate) + '입니다.';
+    } else {
+      $('v-main').innerHTML = '<span class="em">' + winName + '</span>가 ' + krw(best - second.cum) + ' 더 많습니다';
+      $('v-sub').textContent = '두 번째 선택(' + (second.key === 'early' ? '앞당기기' : second.key === 'late' ? '늦추기' : '정상') + ')보다 ' + krw(best - second.cum) + ' 많고, 가장 적은 쪽보다 ' + krw(best - Math.min(cEarly, cNorm, cLate)) + ' 많습니다.';
+    }
+
+    var stat = '';
+    stat += '<div><dt>정상 대비</dt><dd>' + (win.key === 'normal' ? '기준' : krwSigned(win.cum - cNorm)) + '</dd></div>';
+    stat += '<div><dt>월 수령액</dt><dd>' + wonFull(win.monthly) + '</dd></div>';
+    stat += '<div><dt>손익분기</dt><dd>' + (win.key === 'normal' ? '—' : beLabel(win.months)) + ' <small>' + (win.key === 'normal' ? '' : '부터 정상보다 앞섬') + '</small></dd></div>';
+    $('v-stats').innerHTML = stat;
+
+    /* 카드 */
+    var rows = opts.map(function (o) {
+      var diff = o.cum - cNorm;
+      var isWin = o.key === win.key;
+      var beText = o.key === 'normal' ? '기준' : beLabel(o.months);
+      var html = '<li class="card' + (isWin ? ' win' : '') + '">';
+      html += '<div class="head"><span class="name">' + o.name + '</span><span class="age">' + o.age + '세부터</span>';
+      if (isWin) html += '<span class="badge">' + T + '세까지 가장 많음</span>';
+      html += '</div>';
+      html += '<p class="amt">' + wonFull(o.monthly) + '<small>/월</small></p>';
+      html += '<dl class="rows">';
+      html += '<div><dt>' + T + '세까지 누적</dt><dd>' + krw(o.cum) + '</dd></div>';
+      html += '<div><dt>정상 대비</dt><dd class="' + (diff > 0 ? 'pos' : diff < 0 ? 'neg' : '') + '">' + (o.key === 'normal' ? '기준' : krwSigned(diff)) + '</dd></div>';
+      html += '<div><dt>손익분기</dt><dd>' + beText + '</dd></div>';
+      html += '</dl></li>';
+      return html;
+    });
+    $('cards').innerHTML = rows.join('');
+
+    /* 부분연기 */
+    var pb = '';
+    [0.5, 0.6, 0.7, 0.8, 0.9].forEach(function (r) {
+      var p = partial(m0, r, j, T, A);
+      pb += '<tr><td>' + Math.round(r * 100) + '%</td><td>' + krw(p.nowM) + '</td><td>' + krw(p.laterM) + '</td></tr>';
+    });
+    $('partial-body').innerHTML = pb;
+    $('partial-years').textContent = String(j);
+
+    /* 건강보험 */
+    var insRows = opts.map(function (o) {
+      var annual = o.monthly * 12;
+      var over = annual > INSURANCE_LIMIT;
+      return '<li><span>' + o.name + ' · 연 ' + krw(annual) + '</span><span class="pill ' + (over ? 'risk' : 'ok') + '">' + (over ? '2,000만원 초과 · 탈락 위험' : '요건 충족 가능') + '</span></li>';
+    });
+    $('ins-list').innerHTML = insRows.join('');
+
+    drawChart(earlyStart, mEarly, A, m0, lateStart, mLate, T);
+
+    $('chart-note').textContent = '점선은 지금 고른 비교 기준 나이(' + T + '세)입니다. ' +
+      (T > beNormLate ? '늦추기는 ' + beLabel(beNormLate) + '부터 정상 수령 누적을 앞지릅니다.' :
+        '늦추기가 정상 수령 누적을 앞지르는 나이는 ' + beLabel(beNormLate) + '입니다.') +
+      ' 앞당기기는 ' + beLabel(beEarlyNorm) + ' 전까지 정상보다 많습니다.';
+  }
+
+  /* ── 차트 ───────────────────────────────── */
+  function drawChart(eStart, eM, A, m0, lStart, lM, T) {
+    var W = 760, H = 320, PL = 84, PR = 26, PT = 24, PB = 44;
+    var xMin = Math.min(55, eStart), xMax = 100;
+    var yMaxRaw = 0;
+    for (var a = 55; a <= 100; a++) {
+      yMaxRaw = Math.max(yMaxRaw,
+        cumulative(eStart, eM, a), cumulative(A, m0, a), cumulative(lStart, lM, a));
+    }
+    if (yMaxRaw <= 0 || !isFinite(yMaxRaw)) yMaxRaw = (m0 > 0 ? m0 * 12 * 40 : 12000000 * 40);
+    var step = niceStep(yMaxRaw / 5);
+    if (!isFinite(step) || step <= 0) step = 1000000;
+    var yMax = Math.ceil(yMaxRaw / step) * step;
+    if (!isFinite(yMax) || yMax <= 0) yMax = yMaxRaw;
+    function X(age) { return PL + (age - xMin) / (xMax - xMin) * (W - PL - PR); }
+    function Y(v) { return PT + (1 - v / yMax) * (H - PT - PB); }
+
+    var g = '';
+    // y grid
+    for (var v = 0; v <= yMax + 1; v += step) {
+      var y = Y(v);
+      g += '<line x1="' + PL + '" y1="' + y.toFixed(1) + '" x2="' + (W - PR) + '" y2="' + y.toFixed(1) + '" stroke="' + (v === 0 ? '#D9D5E8' : '#EFEDF7') + '" stroke-width="1"/>';
+      g += '<text x="' + (PL - 12) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="end" fill="#8B84A8" font-size="11.5" font-weight="600">' + manLabel(v) + '</text>';
+    }
+    // x grid + labels
+    for (var age = xMin; age <= xMax; age += 5) {
+      var x = X(age);
+      g += '<line x1="' + x.toFixed(1) + '" y1="' + PT + '" x2="' + x.toFixed(1) + '" y2="' + (H - PB) + '" stroke="#F4F2FA" stroke-width="1"/>';
+      g += '<text x="' + x.toFixed(1) + '" y="' + (H - PB + 20) + '" text-anchor="middle" fill="#8B84A8" font-size="11.5" font-weight="600">' + age + '세</text>';
+    }
+
+    function path(startAge, monthly, color, width, glow) {
+      var d = '';
+      for (var a2 = xMin; a2 <= xMax; a2 += 1) {
+        var val = cumulative(startAge, monthly, a2);
+        d += (a2 === xMin ? 'M' : 'L') + X(a2).toFixed(1) + ' ' + Y(val).toFixed(1);
+      }
+      var out = '';
+      if (glow) out += '<path d="' + d + '" fill="none" stroke="' + color + '" stroke-width="' + (width + 5) + '" stroke-opacity=".28" stroke-linecap="round"/>';
+      out += '<path d="' + d + '" fill="none" stroke="' + color + '" stroke-width="' + width + '" stroke-linecap="round" stroke-linejoin="round"/>';
+      return out;
+    }
+    var lines = '';
+    lines += path(eStart, eM, '#8A6BFF', 2.2, false);
+    lines += path(A, m0, '#5B49B8', 2.2, false);
+    lines += path(lStart, lM, '#C2AEFF', 3, true);
+
+    // 기준 나이 점선 + 점
+    var marks = '';
+    var xT = X(T);
+    marks += '<line x1="' + xT.toFixed(1) + '" y1="' + PT + '" x2="' + xT.toFixed(1) + '" y2="' + (H - PB) + '" stroke="#8A6BFF" stroke-width="1.4" stroke-dasharray="5 5" stroke-opacity=".55"/>';
+    marks += '<rect x="' + (xT - 21).toFixed(1) + '" y="' + (PT - 18) + '" width="42" height="18" rx="9" fill="#F1EDFF" stroke="#C9BCF6"/>';
+    marks += '<text x="' + xT.toFixed(1) + '" y="' + (PT - 4.5) + '" text-anchor="middle" fill="#5B3FD0" font-size="11" font-weight="700">' + T + '세</text>';
+    [[eStart, eM, '#8A6BFF'], [A, m0, '#5B49B8'], [lStart, lM, '#C2AEFF']].forEach(function (p) {
+      var cy = Y(cumulative(p[0], p[1], T));
+      marks += '<circle cx="' + xT.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="4.6" fill="#fff" stroke="' + p[2] + '" stroke-width="2.4"/>';
+    });
+
+    $('chart-grid').innerHTML = g;
+    $('chart-lines').innerHTML = lines;
+    $('chart-marks').innerHTML = marks;
+  }
+  function niceStep(raw) {
+    var pow = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10));
+    var n = raw / pow;
+    var mult = n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10;
+    return mult * pow;
+  }
+  function manLabel(v) {
+    var man = v / 10000;
+    if (man >= 10000) return (man / 10000).toFixed(man % 100000000 === 0 ? 0 : 1) + '억';
+    return comma(man) + '만';
+  }
+
+  /* ── 시작 ───────────────────────────────── */
+  render();
+
+  // 테스트·검증용 (읽기 전용)
+  window.__pensionStart = {
+    normalAge: normalAge,
+    earlyRate: function (k) { return EARLY_RATE[k]; },
+    lateFactor: lateFactor,
+    cumulative: cumulative,
+    partial: partial,
+    constants: { A_VALUE_2026: A_VALUE_2026, WORK_DEDUCT_LIMIT: WORK_DEDUCT_LIMIT, INSURANCE_LIMIT: INSURANCE_LIMIT },
+    state: function () { return JSON.parse(JSON.stringify(state)); },
+    set: function (patch) {
+      Object.keys(patch).forEach(function (k2) { state[k2] = patch[k2]; });
+      inputMonthly.value = comma(state.monthly);
+      selBy.value = String(state.byear); selEarly.value = String(state.early); selLate.value = String(state.late);
+      $('age').value = String(state.until); $('age-out').textContent = state.until + '세';
+      syncAgeOptions(); render();
+    }
+  };
+})();
+
+</script>
+</body>
+</html>
